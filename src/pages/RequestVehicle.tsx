@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,13 +11,15 @@ import { CarFront, Send } from "lucide-react";
 
 export default function RequestVehicle() {
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
+  const prefillDate = searchParams.get("date") || "";
   const [form, setForm] = useState({
     destination: "",
     reason: "",
     passengers: "1",
-    departureDate: "",
+    departureDate: prefillDate,
     departureTime: "",
-    returnDate: "",
+    returnDate: prefillDate,
     returnTime: "",
     notes: "",
   });
