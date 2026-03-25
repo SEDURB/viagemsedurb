@@ -78,7 +78,7 @@ export default function Register() {
                   name="ra"
                   value={form.ra}
                   onChange={handleChange}
-                  placeholder="Ex: RA-12345"
+                  placeholder="Ex: 12345"
                   required
                 />
               </div>
