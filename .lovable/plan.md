@@ -1,43 +1,28 @@
 
 
-# Calendário Mensal de Agendamentos
+# Detalhes dos agendamentos ao clicar no dia
 
-Transformar o componente `WeeklyCalendar` em um calendário mensal completo, com navegação entre meses e exibição dos agendamentos nos dias correspondentes.
+## Resumo
 
-## Alterações
+Ao clicar em qualquer dia do calendário mensal, abrir um `Dialog` mostrando todos os agendamentos daquele dia com informações completas.
 
-### `src/components/WeeklyCalendar.tsx` → renomear para `src/components/MonthlyCalendar.tsx`
+## Alteração
 
-- Criar novo componente `MonthlyCalendar` com:
-  - Estado `currentMonth` (Date) para controlar o mês exibido
-  - Botoes de navegação `< Mês Anterior | Mês Atual | Próximo Mês >`
-  - Grid 7 colunas (Seg-Dom) com header dos dias da semana
-  - Gerar todas as datas do mês, incluindo dias do mês anterior/posterior para preencher a grade
-  - Para cada dia, exibir as solicitações com blocos coloridos por status (mesmo esquema de cores atual)
-  - Destaque visual no dia atual
-  - Dias fora do mês corrente com opacidade reduzida
-  - Legenda de status no rodapé (mantida)
+**`src/components/MonthlyCalendar.tsx`**
 
-### `src/pages/Dashboard.tsx`
+- Adicionar estado `selectedDate: string | null` para controlar qual dia foi clicado
+- Tornar cada célula do dia clicável (cursor pointer, hover highlight) — ao clicar, seta `selectedDate`
+- Adicionar um `Dialog` que abre quando `selectedDate` não é null, mostrando:
+  - Titulo: data formatada (ex: "26 de Março de 2026")
+  - Lista de todos os agendamentos do dia, cada um com:
+    - Badge de status colorido
+    - Destino, Motivo
+    - Solicitante, Setor
+    - Horario saida/retorno
+    - Numero de passageiros
+    - Notas (se houver)
+  - Se nenhum agendamento: mensagem "Nenhum agendamento neste dia"
+- Imports adicionais: `Dialog`, `DialogContent`, `DialogHeader`, `DialogTitle`, `Badge`
 
-- Trocar import de `WeeklyCalendar` para `MonthlyCalendar`
-
-### `src/components/WeeklyCalendar.tsx`
-
-- Pode ser removido (substituído pelo mensal)
-
-## Layout do grid mensal
-
-```text
-┌─────┬─────┬─────┬─────┬─────┬─────┬─────┐
-│ Seg │ Ter │ Qua │ Qui │ Sex │ Sáb │ Dom │
-├─────┼─────┼─────┼─────┼─────┼─────┼─────┤
-│  23 │  24 │  25 │  26 │  27 │  28 │   1 │
-│     │     │ ██  │     │     │     │     │
-├─────┼─────┼─────┼─────┼─────┼─────┼─────┤
-│   2 │   3 │ ... │ ... │ ... │ ... │   8 │
-└─────┴─────┴─────┴─────┴─────┴─────┴─────┘
-```
-
-Cada `██` e um bloco colorido com destino + horario, igual ao visual atual mas dentro da celula do dia.
+Apenas um arquivo alterado, sem novos componentes.
 
