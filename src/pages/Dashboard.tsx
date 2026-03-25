@@ -11,7 +11,7 @@ import {
   Users,
   TrendingUp,
 } from "lucide-react";
-import WeeklyCalendar from "@/components/WeeklyCalendar";
+import MonthlyCalendar from "@/components/MonthlyCalendar";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -105,7 +105,7 @@ export default function Dashboard() {
 
       {/* Weekly Calendar */}
       <div className="overflow-x-auto">
-        <WeeklyCalendar />
+        <MonthlyCalendar />
       </div>
 
       {/* Recent requests */}
