@@ -38,6 +38,11 @@ export default function UserManagement() {
     e.preventDefault();
     setError("");
 
+    if (!form.email.endsWith("@sedurb.es.gov.br")) {
+      setError("Apenas e-mails com domínio @sedurb.es.gov.br são permitidos.");
+      return;
+    }
+
     if (!form.role) {
       setError("Selecione um perfil.");
       return;
