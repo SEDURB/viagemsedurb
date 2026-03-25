@@ -103,7 +103,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <div className="mb-3">
             <p className="text-sm font-semibold truncate">{user.name}</p>
             <p className="text-xs text-sidebar-foreground/70">{roleLabel[user.role]}</p>
-            <p className="text-xs text-sidebar-foreground/60">{user.department}</p>
+            <p className="text-xs text-sidebar-foreground/60">{user.sector}</p>
           </div>
           <Button
             variant="ghost"

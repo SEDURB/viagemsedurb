@@ -26,11 +26,11 @@ export default function Reports() {
   });
 
   // Department stats
-  const departments = Array.from(new Set(mockRequests.map((r) => r.department)));
-  const deptStats = departments.map((dept) => {
-    const reqs = mockRequests.filter((r) => r.department === dept);
+  const sectors = Array.from(new Set(mockRequests.map((r) => r.sector)));
+  const sectorStats = sectors.map((sector) => {
+    const reqs = mockRequests.filter((r) => r.sector === sector);
     return {
-      department: dept,
+      sector,
       total: reqs.length,
       approved: reqs.filter((r) => r.status === "aprovada" || r.status === "concluida").length,
       rejected: reqs.filter((r) => r.status === "rejeitada").length,
@@ -106,9 +106,9 @@ export default function Reports() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {deptStats.map((d) => (
-                <TableRow key={d.department}>
-                  <TableCell className="font-medium">{d.department}</TableCell>
+              {sectorStats.map((d) => (
+                <TableRow key={d.sector}>
+                  <TableCell className="font-medium">{d.sector}</TableCell>
                   <TableCell>{d.total}</TableCell>
                   <TableCell className="text-success">{d.approved}</TableCell>
                   <TableCell className="text-destructive">{d.rejected}</TableCell>
