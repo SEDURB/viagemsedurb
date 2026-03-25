@@ -1,41 +1,43 @@
 
 
-# Filtros, Busca, Edição e Cancelamento de Solicitações
+# Calendário Mensal de Agendamentos
 
-## Resumo
-
-Adicionar barra de filtros (status + busca por texto) em 3 telas e permitir editar/cancelar solicitações pendentes em "Minhas Solicitações".
+Transformar o componente `WeeklyCalendar` em um calendário mensal completo, com navegação entre meses e exibição dos agendamentos nos dias correspondentes.
 
 ## Alterações
 
-### 1. `src/pages/MyRequests.tsx`
-- Adicionar estados: `searchTerm`, `statusFilter`
-- Barra de filtros no topo: Input de busca + Select de status (Todos, Pendente, Aprovada, Rejeitada, Concluída)
-- Filtrar `mockRequests` por texto (destino, motivo) e status antes de renderizar
-- Para solicitações com status `pendente`, exibir dois botoes no card:
-  - **Editar**: abre Dialog com formulario pre-preenchido (destino, motivo, passageiros, datas/horarios) e salva alteracoes no array mock via splice/mutacao
-  - **Cancelar**: abre AlertDialog de confirmacao, remove do array mock e exibe toast
+### `src/components/WeeklyCalendar.tsx` → renomear para `src/components/MonthlyCalendar.tsx`
 
-### 2. `src/pages/ApprovalPanel.tsx`
-- Mudar para mostrar todas as solicitacoes (nao so pendentes), com filtro de status padrao "pendente"
-- Adicionar estados: `searchTerm`, `statusFilter`
-- Barra de filtros: Input de busca (destino, solicitante) + Select de status
-- Secoes de aprovacao/rejeicao so aparecem para itens pendentes
+- Criar novo componente `MonthlyCalendar` com:
+  - Estado `currentMonth` (Date) para controlar o mês exibido
+  - Botoes de navegação `< Mês Anterior | Mês Atual | Próximo Mês >`
+  - Grid 7 colunas (Seg-Dom) com header dos dias da semana
+  - Gerar todas as datas do mês, incluindo dias do mês anterior/posterior para preencher a grade
+  - Para cada dia, exibir as solicitações com blocos coloridos por status (mesmo esquema de cores atual)
+  - Destaque visual no dia atual
+  - Dias fora do mês corrente com opacidade reduzida
+  - Legenda de status no rodapé (mantida)
 
-### 3. `src/pages/FleetManagement.tsx`
-- Dentro de cada aba (Veiculos e Motoristas), adicionar barra com:
-  - Input de busca (placa/modelo para veiculos, nome para motoristas)
-  - Select de filtro por status (Todos + status especificos de cada entidade)
-- Filtrar as listas antes de renderizar na tabela
+### `src/pages/Dashboard.tsx`
 
-### 4. `src/data/mockData.ts`
-- Exportar `mockRequests` como `let` (nao `const`) para permitir mutacao em edicao/cancelamento
-- Ou usar abordagem de state lifting (manter `useState` em MyRequests com copia do array)
+- Trocar import de `WeeklyCalendar` para `MonthlyCalendar`
 
-## Detalhes tecnicos
+### `src/components/WeeklyCalendar.tsx`
 
-- Componentes usados: `Input` (busca), `Select` (filtro status), `Dialog` (edicao), `AlertDialog` (cancelamento)
-- Filtragem com `.filter()` encadeado: primeiro por status, depois por texto (`toLowerCase().includes()`)
-- Edicao: Dialog com form identico ao RequestVehicle, pre-preenchido, que altera o item no array local via `useState`
-- Cancelamento: `AlertDialog` com confirmacao, remove item do state local
+- Pode ser removido (substituído pelo mensal)
+
+## Layout do grid mensal
+
+```text
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ Seg │ Ter │ Qua │ Qui │ Sex │ Sáb │ Dom │
+├─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+│  23 │  24 │  25 │  26 │  27 │  28 │   1 │
+│     │     │ ██  │     │     │     │     │
+├─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+│   2 │   3 │ ... │ ... │ ... │ ... │   8 │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+```
+
+Cada `██` e um bloco colorido com destino + horario, igual ao visual atual mas dentro da celula do dia.
 
