@@ -1,0 +1,140 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { mockRequests, mockVehicles, mockDrivers } from "@/data/mockData";
+import { toast } from "@/hooks/use-toast";
+import { ClipboardCheck, CheckCircle, XCircle, MapPin, Calendar, Users } from "lucide-react";
+
+export default function ApprovalPanel() {
+  const pendingRequests = mockRequests.filter((r) => r.status === "pendente");
+  const [selectedVehicle, setSelectedVehicle] = useState<string>("");
+  const [selectedDriver, setSelectedDriver] = useState<string>("");
+  const [rejectionReason, setRejectionReason] = useState<string>("");
+
+  const availableVehicles = mockVehicles.filter((v) => v.status === "disponivel");
+  const availableDrivers = mockDrivers.filter((d) => d.status === "disponivel");
+
+  const handleApprove = (requestId: string) => {
+    if (!selectedVehicle || !selectedDriver) {
+      toast({ title: "Atenção", description: "Selecione um veículo e um motorista.", variant: "destructive" });
+      return;
+    }
+    toast({ title: "Solicitação Aprovada", description: `Solicitação ${requestId} aprovada com sucesso.` });
+  };
+
+  const handleReject = (requestId: string) => {
+    if (!rejectionReason.trim()) {
+      toast({ title: "Atenção", description: "Informe o motivo da rejeição.", variant: "destructive" });
+      return;
+    }
+    toast({ title: "Solicitação Rejeitada", description: `Solicitação ${requestId} rejeitada.` });
+    setRejectionReason("");
+  };
+
+  return (
+    <div className="animate-fade-in space-y-6">
+      <div>
+        <h1 className="font-heading text-2xl font-bold flex items-center gap-2">
+          <ClipboardCheck className="h-6 w-6 text-primary" />
+          Painel de Aprovação
+        </h1>
+        <p className="text-muted-foreground">
+          {pendingRequests.length} solicitação(ões) pendente(s) de aprovação.
+        </p>
+      </div>
+
+      {pendingRequests.length === 0 ? (
+        <Card>
+          <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+            <CheckCircle className="h-12 w-12 text-success mb-3" />
+            <p className="text-lg font-medium">Nenhuma solicitação pendente</p>
+            <p className="text-sm text-muted-foreground">Todas as solicitações foram processadas.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-4">
+          {pendingRequests.map((req) => (
+            <Card key={req.id}>
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <CardTitle className="text-base">{req.destination}</CardTitle>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Solicitante: <strong>{req.requesterName}</strong> — {req.department}
+                    </p>
+                  </div>
+                  <Badge variant="outline">Pendente</Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-muted-foreground">{req.reason}</p>
+                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {new Date(req.departureDate).toLocaleDateString("pt-BR")} {req.departureTime} → {new Date(req.returnDate).toLocaleDateString("pt-BR")} {req.returnTime}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Users className="h-3.5 w-3.5" />
+                    {req.passengers} passageiro(s)
+                  </span>
+                </div>
+
+                {/* Approve section */}
+                <div className="rounded-lg border p-4 space-y-3">
+                  <p className="text-sm font-medium">Para aprovar, atribua um veículo e motorista:</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Select onValueChange={setSelectedVehicle}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Selecionar Veículo" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {availableVehicles.map((v) => (
+                          <SelectItem key={v.id} value={v.id}>
+                            {v.model} — {v.plate}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Select onValueChange={setSelectedDriver}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Selecionar Motorista" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {availableDrivers.map((d) => (
+                          <SelectItem key={d.id} value={d.id}>
+                            {d.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button className="gap-2" onClick={() => handleApprove(req.id)}>
+                    <CheckCircle className="h-4 w-4" />
+                    Aprovar
+                  </Button>
+                </div>
+
+                {/* Reject section */}
+                <div className="rounded-lg border border-destructive/20 p-4 space-y-3">
+                  <p className="text-sm font-medium">Para rejeitar, informe o motivo:</p>
+                  <Textarea
+                    placeholder="Motivo da rejeição"
+                    value={rejectionReason}
+                    onChange={(e) => setRejectionReason(e.target.value)}
+                  />
+                  <Button variant="destructive" className="gap-2" onClick={() => handleReject(req.id)}>
+                    <XCircle className="h-4 w-4" />
+                    Rejeitar
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
