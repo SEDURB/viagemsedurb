@@ -21,6 +21,11 @@ export default function Register() {
     e.preventDefault();
     setError("");
 
+    if (!form.email.endsWith("@sedurb.es.gov.br")) {
+      setError("Apenas e-mails com domínio @sedurb.es.gov.br são permitidos.");
+      return;
+    }
+
     if (form.password.length < 6) {
       setError("A senha deve ter pelo menos 6 caracteres.");
       return;
