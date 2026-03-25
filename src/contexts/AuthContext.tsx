@@ -7,7 +7,7 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
-  department: string;
+  sector: string;
 }
 
 interface AuthContextType {
@@ -24,7 +24,7 @@ const mockUsers: Record<string, User & { password: string }> = {
     email: "admin@gov.br",
     password: "admin123",
     role: "admin",
-    department: "Administração",
+    sector: "Administração",
   },
   "gestor@gov.br": {
     id: "2",
@@ -32,7 +32,7 @@ const mockUsers: Record<string, User & { password: string }> = {
     email: "gestor@gov.br",
     password: "gestor123",
     role: "gestor",
-    department: "Gestão de Frota",
+    sector: "Gestão de Frota",
   },
   "solicitante@gov.br": {
     id: "3",
@@ -40,7 +40,7 @@ const mockUsers: Record<string, User & { password: string }> = {
     email: "solicitante@gov.br",
     password: "sol123",
     role: "solicitante",
-    department: "Secretaria de Educação",
+    sector: "Secretaria de Educação",
   },
 };
 

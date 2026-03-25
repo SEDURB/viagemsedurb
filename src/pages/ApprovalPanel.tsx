@@ -63,7 +63,7 @@ export default function ApprovalPanel() {
                   <div>
                     <CardTitle className="text-base">{req.destination}</CardTitle>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Solicitante: <strong>{req.requesterName}</strong> — {req.department}
+                      Solicitante: <strong>{req.requesterName}</strong> — {req.sector}
                     </p>
                   </div>
                   <Badge variant="outline">Pendente</Badge>

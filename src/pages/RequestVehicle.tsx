@@ -59,7 +59,7 @@ export default function RequestVehicle() {
         <CardHeader>
           <CardTitle className="text-lg">Nova Solicitação</CardTitle>
           <CardDescription>
-            Solicitante: {user?.name} — {user?.department}
+            Solicitante: {user?.name} — {user?.sector}
           </CardDescription>
         </CardHeader>
         <CardContent>

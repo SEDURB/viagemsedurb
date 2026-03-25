@@ -19,7 +19,7 @@ export interface VehicleRequest {
   id: string;
   requesterId: string;
   requesterName: string;
-  department: string;
+  sector: string;
   destination: string;
   reason: string;
   passengers: number;
@@ -52,33 +52,33 @@ export const mockDrivers: Driver[] = [
 
 export const mockRequests: VehicleRequest[] = [
   {
-    id: "r1", requesterId: "3", requesterName: "João Santos", department: "Secretaria de Educação",
+    id: "r1", requesterId: "3", requesterName: "João Santos", sector: "Secretaria de Educação",
     destination: "Escola Municipal do Planalto", reason: "Vistoria técnica nas instalações",
     passengers: 3, departureDate: "2026-03-26", departureTime: "08:00",
     returnDate: "2026-03-26", returnTime: "12:00", status: "pendente", createdAt: "2026-03-25",
   },
   {
-    id: "r2", requesterId: "3", requesterName: "João Santos", department: "Secretaria de Educação",
+    id: "r2", requesterId: "3", requesterName: "João Santos", sector: "Secretaria de Educação",
     destination: "Centro Administrativo", reason: "Reunião intersetorial",
     passengers: 2, departureDate: "2026-03-27", departureTime: "14:00",
     returnDate: "2026-03-27", returnTime: "17:00", status: "pendente", createdAt: "2026-03-24",
   },
   {
-    id: "r3", requesterId: "3", requesterName: "João Santos", department: "Secretaria de Educação",
+    id: "r3", requesterId: "3", requesterName: "João Santos", sector: "Secretaria de Educação",
     destination: "Almoxarifado Central", reason: "Retirada de material escolar",
     passengers: 1, departureDate: "2026-03-25", departureTime: "09:00",
     returnDate: "2026-03-25", returnTime: "11:00", status: "aprovada",
     vehicleId: "v3", driverId: "d3", createdAt: "2026-03-22",
   },
   {
-    id: "r4", requesterId: "3", requesterName: "João Santos", department: "Secretaria de Educação",
+    id: "r4", requesterId: "3", requesterName: "João Santos", sector: "Secretaria de Educação",
     destination: "Hospital Regional", reason: "Transporte de documentos",
     passengers: 1, departureDate: "2026-03-20", departureTime: "10:00",
     returnDate: "2026-03-20", returnTime: "12:00", status: "rejeitada",
     rejectionReason: "Nenhum veículo disponível na data solicitada", createdAt: "2026-03-18",
   },
   {
-    id: "r5", requesterId: "3", requesterName: "João Santos", department: "Secretaria de Educação",
+    id: "r5", requesterId: "3", requesterName: "João Santos", sector: "Secretaria de Educação",
     destination: "Secretaria de Saúde", reason: "Entrega de relatórios",
     passengers: 1, departureDate: "2026-03-15", departureTime: "14:00",
     returnDate: "2026-03-15", returnTime: "16:00", status: "concluida",
