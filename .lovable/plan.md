@@ -1,31 +1,23 @@
 
 
-# Adicionar campo RA (Registro Administrativo) ao cadastro de usuários
+# Remover prefixo "RA-" dos valores de RA
 
 ## Resumo
+Alterar os valores de RA nos dados mock para conter apenas o número, sem o prefixo "RA-". Assim a coluna RA na tabela e nos detalhes exibirá apenas o número (ex: `10001` em vez de `RA-10001`).
 
-Adicionar o campo `ra` como identificador único de servidor público em todas as interfaces de usuário e modelo de dados.
+## Alteração
 
-## Alterações
+**`src/data/mockData.ts`**
+- Alterar os RAs dos usuários mock:
+  - `"RA-10001"` → `"10001"`
+  - `"RA-10002"` → `"10002"`
+  - `"RA-10003"` → `"10003"`
 
-### 1. `src/data/mockData.ts`
-- Adicionar `ra: string` à interface `MockUser`
-- Adicionar valores de RA aos usuários mock existentes (ex: `"RA-10001"`)
+**`src/pages/Register.tsx`**
+- Atualizar o placeholder do campo RA de `"Ex: RA-12345"` para `"Ex: 12345"`
 
-### 2. `src/contexts/AuthContext.tsx`
-- Adicionar `ra: string` à interface `User`
-- Atualizar função `register` para receber e salvar o `ra`
-- Validar unicidade do RA no cadastro
+**`src/pages/UserManagement.tsx`**
+- Atualizar o placeholder do campo RA de `"Ex: RA-12345"` para `"Ex: 12345"`
 
-### 3. `src/pages/Register.tsx`
-- Adicionar campo `ra` ao formulário (antes do e-mail)
-- Placeholder: `"Ex: RA-12345"`
-- Validação: campo obrigatório, verificar duplicidade
-
-### 4. `src/pages/UserManagement.tsx`
-- Adicionar campo `ra` ao formulário de convite
-- Exibir coluna RA na tabela de usuários
-
-### 5. `src/components/MonthlyCalendar.tsx` (dialog de detalhes)
-- Onde exibe solicitante, mostrar também o RA
+Nenhuma outra alteração necessária — a exibição na tabela e no calendário já usa o valor direto do campo `ra`.
 
