@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { mockUsers } from "@/data/mockData";
+import { AuthContext } from "@/contexts/auth-context";
 
 export type UserRole = "admin" | "gestor" | "solicitante";
 
@@ -12,15 +13,13 @@ export interface User {
   sector: string;
 }
 
-interface AuthContextType {
+export interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => boolean;
   register: (ra: string, name: string, email: string, password: string, sector: string) => { success: boolean; error?: string };
   logout: () => void;
   isAuthenticated: boolean;
 }
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -64,11 +63,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used within AuthProvider");
-  return context;
 }
 
