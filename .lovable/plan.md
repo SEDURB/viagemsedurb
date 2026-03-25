@@ -1,29 +1,35 @@
 
 
-# Calendário Visual da Semana no Dashboard
+# Trocar "departamento" por "setor"
 
-## O que será feito
-Adicionar um componente de calendário semanal entre os cards de estatísticas e as solicitações recentes no Dashboard. O calendário mostrará os 7 dias da semana atual em colunas, com os agendamentos posicionados nos respectivos dias e coloridos por status.
+Renomear o campo `department` para `sector` em todo o código e atualizar os textos exibidos na interface de "Departamento" para "Setor".
 
-## Implementação
+## Arquivos afetados
 
-### 1. Criar componente `WeeklyCalendar` (`src/components/WeeklyCalendar.tsx`)
-- Calcula os 7 dias da semana atual (segunda a domingo)
-- Renderiza uma grade com 7 colunas (responsiva: empilha em mobile)
-- Filtra `mockRequests` por `departureDate` para cada dia
-- Cada agendamento aparece como um bloco colorido por status:
-  - **Pendente**: amarelo/amber
-  - **Aprovada**: verde
-  - **Rejeitada**: vermelho
-  - **Concluída**: azul/cinza
-- Mostra destino, horário e solicitante no bloco
-- Legenda de cores abaixo do calendário
+### 1. `src/data/mockData.ts`
+- Renomear campo `department` → `sector` na interface `VehicleRequest`
+- Atualizar todos os dados mock de `department:` para `sector:`
 
-### 2. Atualizar `Dashboard.tsx`
-- Importar e inserir o `WeeklyCalendar` entre os cards de recursos e a lista de solicitações recentes, dentro de um Card com título "Agendamentos da Semana"
+### 2. `src/contexts/AuthContext.tsx`
+- Renomear `department` → `sector` na interface `User`
+- Atualizar os valores nos usuários mock
 
-### Detalhes Técnicos
-- Sem dependências externas -- usa apenas os componentes UI existentes (Card, Badge) e utilitários de data nativos
-- Layout responsivo: grade de 7 colunas em desktop, scroll horizontal ou empilhado em mobile
-- Usa as cores do design system (warning, success, destructive, info)
+### 3. `src/components/AppLayout.tsx`
+- `user.department` → `user.sector`
+
+### 4. `src/pages/RequestVehicle.tsx`
+- `user?.department` → `user?.sector`
+
+### 5. `src/pages/ApprovalPanel.tsx`
+- `req.department` → `req.sector`
+
+### 6. `src/pages/Reports.tsx`
+- Renomear variáveis e referências de `department` → `sector`
+- Atualizar labels de tabela de "Departamento" para "Setor"
+
+### 7. `src/pages/Dashboard.tsx`
+- Qualquer referência a `department` → `sector`
+
+### 8. `.lovable/plan.md`
+- Atualizar referências de "departamento" para "setor" no plano
 
