@@ -2,20 +2,43 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { mockRequests, mockVehicles, mockDrivers } from "@/data/mockData";
 import { toast } from "@/hooks/use-toast";
-import { ClipboardCheck, CheckCircle, XCircle, MapPin, Calendar, Users } from "lucide-react";
+import { ClipboardCheck, CheckCircle, XCircle, Calendar, Users, Search } from "lucide-react";
 
 export default function ApprovalPanel() {
-  const pendingRequests = mockRequests.filter((r) => r.status === "pendente");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("pendente");
   const [selectedVehicle, setSelectedVehicle] = useState<string>("");
   const [selectedDriver, setSelectedDriver] = useState<string>("");
   const [rejectionReason, setRejectionReason] = useState<string>("");
 
   const availableVehicles = mockVehicles.filter((v) => v.status === "disponivel");
   const availableDrivers = mockDrivers.filter((d) => d.status === "disponivel");
+
+  const statusLabel: Record<string, string> = {
+    pendente: "Pendente",
+    aprovada: "Aprovada",
+    rejeitada: "Rejeitada",
+    concluida: "Concluída",
+  };
+
+  const statusVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
+    pendente: "outline",
+    aprovada: "default",
+    rejeitada: "destructive",
+    concluida: "secondary",
+  };
+
+  const filtered = mockRequests.filter((req) => {
+    const matchesStatus = statusFilter === "todos" || req.status === statusFilter;
+    const term = searchTerm.toLowerCase();
+    const matchesSearch = !term || req.destination.toLowerCase().includes(term) || req.requesterName.toLowerCase().includes(term) || req.sector.toLowerCase().includes(term);
+    return matchesStatus && matchesSearch;
+  });
 
   const handleApprove = (requestId: string) => {
     if (!selectedVehicle || !selectedDriver) {
@@ -42,21 +65,41 @@ export default function ApprovalPanel() {
           Painel de Aprovação
         </h1>
         <p className="text-muted-foreground">
-          {pendingRequests.length} solicitação(ões) pendente(s) de aprovação.
+          {filtered.length} solicitação(ões) encontrada(s).
         </p>
       </div>
 
-      {pendingRequests.length === 0 ? (
+      {/* Filters */}
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input placeholder="Buscar por destino, solicitante ou setor..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-9" />
+        </div>
+        <Select value={statusFilter} onValueChange={setStatusFilter}>
+          <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todos">Todos os status</SelectItem>
+            <SelectItem value="pendente">Pendente</SelectItem>
+            <SelectItem value="aprovada">Aprovada</SelectItem>
+            <SelectItem value="rejeitada">Rejeitada</SelectItem>
+            <SelectItem value="concluida">Concluída</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {filtered.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <CheckCircle className="h-12 w-12 text-success mb-3" />
-            <p className="text-lg font-medium">Nenhuma solicitação pendente</p>
-            <p className="text-sm text-muted-foreground">Todas as solicitações foram processadas.</p>
+            <CheckCircle className="h-12 w-12 text-muted-foreground mb-3" />
+            <p className="text-lg font-medium">Nenhuma solicitação encontrada</p>
+            <p className="text-sm text-muted-foreground">Ajuste os filtros para ver mais resultados.</p>
           </CardContent>
         </Card>
       ) : (
         <div className="space-y-4">
-          {pendingRequests.map((req) => (
+          {filtered.map((req) => (
             <Card key={req.id}>
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">
@@ -66,7 +109,7 @@ export default function ApprovalPanel() {
                       Solicitante: <strong>{req.requesterName}</strong> — {req.sector}
                     </p>
                   </div>
-                  <Badge variant="outline">Pendente</Badge>
+                  <Badge variant={statusVariant[req.status]}>{statusLabel[req.status]}</Badge>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -82,54 +125,64 @@ export default function ApprovalPanel() {
                   </span>
                 </div>
 
-                {/* Approve section */}
-                <div className="rounded-lg border p-4 space-y-3">
-                  <p className="text-sm font-medium">Para aprovar, atribua um veículo e motorista:</p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <Select onValueChange={setSelectedVehicle}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecionar Veículo" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {availableVehicles.map((v) => (
-                          <SelectItem key={v.id} value={v.id}>
-                            {v.model} — {v.plate}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <Select onValueChange={setSelectedDriver}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecionar Motorista" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {availableDrivers.map((d) => (
-                          <SelectItem key={d.id} value={d.id}>
-                            {d.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <Button className="gap-2" onClick={() => handleApprove(req.id)}>
-                    <CheckCircle className="h-4 w-4" />
-                    Aprovar
-                  </Button>
-                </div>
+                {req.status === "pendente" && (
+                  <>
+                    {/* Approve section */}
+                    <div className="rounded-lg border p-4 space-y-3">
+                      <p className="text-sm font-medium">Para aprovar, atribua um veículo e motorista:</p>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <Select onValueChange={setSelectedVehicle}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecionar Veículo" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {availableVehicles.map((v) => (
+                              <SelectItem key={v.id} value={v.id}>
+                                {v.model} — {v.plate}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <Select onValueChange={setSelectedDriver}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecionar Motorista" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {availableDrivers.map((d) => (
+                              <SelectItem key={d.id} value={d.id}>
+                                {d.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <Button className="gap-2" onClick={() => handleApprove(req.id)}>
+                        <CheckCircle className="h-4 w-4" />
+                        Aprovar
+                      </Button>
+                    </div>
 
-                {/* Reject section */}
-                <div className="rounded-lg border border-destructive/20 p-4 space-y-3">
-                  <p className="text-sm font-medium">Para rejeitar, informe o motivo:</p>
-                  <Textarea
-                    placeholder="Motivo da rejeição"
-                    value={rejectionReason}
-                    onChange={(e) => setRejectionReason(e.target.value)}
-                  />
-                  <Button variant="destructive" className="gap-2" onClick={() => handleReject(req.id)}>
-                    <XCircle className="h-4 w-4" />
-                    Rejeitar
-                  </Button>
-                </div>
+                    {/* Reject section */}
+                    <div className="rounded-lg border border-destructive/20 p-4 space-y-3">
+                      <p className="text-sm font-medium">Para rejeitar, informe o motivo:</p>
+                      <Textarea
+                        placeholder="Motivo da rejeição"
+                        value={rejectionReason}
+                        onChange={(e) => setRejectionReason(e.target.value)}
+                      />
+                      <Button variant="destructive" className="gap-2" onClick={() => handleReject(req.id)}>
+                        <XCircle className="h-4 w-4" />
+                        Rejeitar
+                      </Button>
+                    </div>
+                  </>
+                )}
+
+                {req.rejectionReason && (
+                  <div className="rounded-md bg-destructive/10 p-2 text-sm text-destructive">
+                    <strong>Motivo da rejeição:</strong> {req.rejectionReason}
+                  </div>
+                )}
               </CardContent>
             </Card>
           ))}
