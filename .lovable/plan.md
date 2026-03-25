@@ -1,52 +1,29 @@
 
-# Sistema de Agendamento de Veículos — Secretaria do Governo
 
-## Visão Geral
-Sistema intermediário de agendamento de veículos com visual institucional (azul/verde), login com perfis diferenciados, painel de aprovação e gestão de frota.
+# Calendário Visual da Semana no Dashboard
 
-## Perfis de Usuário
-- **Administrador**: Gerencia veículos, motoristas, usuários e acessa relatórios completos
-- **Gestor/Aprovador**: Aprova ou rejeita solicitações de veículos
-- **Solicitante**: Cria e acompanha suas solicitações
+## O que será feito
+Adicionar um componente de calendário semanal entre os cards de estatísticas e as solicitações recentes no Dashboard. O calendário mostrará os 7 dias da semana atual em colunas, com os agendamentos posicionados nos respectivos dias e coloridos por status.
 
-## Páginas e Funcionalidades
+## Implementação
 
-### 1. Tela de Login
-- Login com email e senha
-- Visual institucional com brasão/logo da secretaria
+### 1. Criar componente `WeeklyCalendar` (`src/components/WeeklyCalendar.tsx`)
+- Calcula os 7 dias da semana atual (segunda a domingo)
+- Renderiza uma grade com 7 colunas (responsiva: empilha em mobile)
+- Filtra `mockRequests` por `departureDate` para cada dia
+- Cada agendamento aparece como um bloco colorido por status:
+  - **Pendente**: amarelo/amber
+  - **Aprovada**: verde
+  - **Rejeitada**: vermelho
+  - **Concluída**: azul/cinza
+- Mostra destino, horário e solicitante no bloco
+- Legenda de cores abaixo do calendário
 
-### 2. Dashboard (após login)
-- Resumo de solicitações (pendentes, aprovadas, rejeitadas)
-- Calendário visual com agendamentos do dia/semana
-- Acesso rápido às principais ações conforme o perfil
+### 2. Atualizar `Dashboard.tsx`
+- Importar e inserir o `WeeklyCalendar` entre os cards de recursos e a lista de solicitações recentes, dentro de um Card com título "Agendamentos da Semana"
 
-### 3. Solicitar Veículo (Solicitante)
-- Formulário com: data/horário de saída e retorno, destino, motivo, número de passageiros, observações
-- Visualização do status das suas solicitações (pendente, aprovada, rejeitada, concluída)
+### Detalhes Técnicos
+- Sem dependências externas -- usa apenas os componentes UI existentes (Card, Badge) e utilitários de data nativos
+- Layout responsivo: grade de 7 colunas em desktop, scroll horizontal ou empilhado em mobile
+- Usa as cores do design system (warning, success, destructive, info)
 
-### 4. Painel de Aprovação (Gestor)
-- Lista de solicitações pendentes com detalhes
-- Botões de aprovar/rejeitar com campo de justificativa
-- Atribuição de veículo e motorista ao aprovar
-
-### 5. Cadastro de Frota (Admin)
-- CRUD de veículos: placa, modelo, ano, tipo, status (disponível/manutenção)
-- CRUD de motoristas: nome, CNH, telefone, status
-- Visualização de disponibilidade em calendário
-
-### 6. Relatórios (Admin)
-- Histórico de viagens com filtros (período, veículo, solicitante)
-- Resumo de uso por veículo e por setor
-- Exportação em formato de tabela
-
-## Design
-- Paleta institucional: tons de azul escuro e verde, com fundo claro
-- Layout limpo e formal, com sidebar de navegação
-- Ícones claros e tipografia legível
-- Responsivo para uso em desktop e tablet
-
-## Backend (Lovable Cloud + Supabase)
-- Autenticação com perfis via tabela de roles
-- Tabelas: veículos, motoristas, solicitações, usuários
-- RLS para controle de acesso por perfil
-- Notificação por e-mail na aprovação/rejeição (fase futura)
