@@ -85,9 +85,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="flex-1 min-w-0">
             <h1 className="text-sm font-bold leading-tight truncate">Sistema de Veículos</h1>
-            <p className="text-xs text-sidebar-foreground/70">
-              Secretaria de Estado de Saneamento, Habitação e Desenvolvimento Urbano
-            </p>
+            <p className="text-xs text-sidebar-foreground/70">SEDURB</p>
           </div>
           <button className="lg:hidden text-sidebar-foreground" onClick={() => setSidebarOpen(false)}>
             <X className="h-5 w-5" />
