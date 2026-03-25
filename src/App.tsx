@@ -1,12 +1,44 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import AppLayout from "@/components/AppLayout";
+import Login from "@/pages/Login";
+import Dashboard from "@/pages/Dashboard";
+import RequestVehicle from "@/pages/RequestVehicle";
+import MyRequests from "@/pages/MyRequests";
+import ApprovalPanel from "@/pages/ApprovalPanel";
+import FleetManagement from "@/pages/FleetManagement";
+import Reports from "@/pages/Reports";
+import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
+
+function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/" replace />;
+  if (roles && user && !roles.includes(user.role)) return <Navigate to="/dashboard" replace />;
+  return <AppLayout>{children}</AppLayout>;
+}
+
+function AppRoutes() {
+  const { isAuthenticated } = useAuth();
+
+  return (
+    <Routes>
+      <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
+      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/solicitar" element={<ProtectedRoute roles={["solicitante"]}><RequestVehicle /></ProtectedRoute>} />
+      <Route path="/minhas-solicitacoes" element={<ProtectedRoute roles={["solicitante"]}><MyRequests /></ProtectedRoute>} />
+      <Route path="/aprovacao" element={<ProtectedRoute roles={["gestor", "admin"]}><ApprovalPanel /></ProtectedRoute>} />
+      <Route path="/frota" element={<ProtectedRoute roles={["admin"]}><FleetManagement /></ProtectedRoute>} />
+      <Route path="/relatorios" element={<ProtectedRoute roles={["admin"]}><Reports /></ProtectedRoute>} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -14,11 +46,9 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
