@@ -1,28 +1,31 @@
 
 
-# Detalhes dos agendamentos ao clicar no dia
+# Adicionar campo RA (Registro Administrativo) ao cadastro de usuários
 
 ## Resumo
 
-Ao clicar em qualquer dia do calendário mensal, abrir um `Dialog` mostrando todos os agendamentos daquele dia com informações completas.
+Adicionar o campo `ra` como identificador único de servidor público em todas as interfaces de usuário e modelo de dados.
 
-## Alteração
+## Alterações
 
-**`src/components/MonthlyCalendar.tsx`**
+### 1. `src/data/mockData.ts`
+- Adicionar `ra: string` à interface `MockUser`
+- Adicionar valores de RA aos usuários mock existentes (ex: `"RA-10001"`)
 
-- Adicionar estado `selectedDate: string | null` para controlar qual dia foi clicado
-- Tornar cada célula do dia clicável (cursor pointer, hover highlight) — ao clicar, seta `selectedDate`
-- Adicionar um `Dialog` que abre quando `selectedDate` não é null, mostrando:
-  - Titulo: data formatada (ex: "26 de Março de 2026")
-  - Lista de todos os agendamentos do dia, cada um com:
-    - Badge de status colorido
-    - Destino, Motivo
-    - Solicitante, Setor
-    - Horario saida/retorno
-    - Numero de passageiros
-    - Notas (se houver)
-  - Se nenhum agendamento: mensagem "Nenhum agendamento neste dia"
-- Imports adicionais: `Dialog`, `DialogContent`, `DialogHeader`, `DialogTitle`, `Badge`
+### 2. `src/contexts/AuthContext.tsx`
+- Adicionar `ra: string` à interface `User`
+- Atualizar função `register` para receber e salvar o `ra`
+- Validar unicidade do RA no cadastro
 
-Apenas um arquivo alterado, sem novos componentes.
+### 3. `src/pages/Register.tsx`
+- Adicionar campo `ra` ao formulário (antes do e-mail)
+- Placeholder: `"Ex: RA-12345"`
+- Validação: campo obrigatório, verificar duplicidade
+
+### 4. `src/pages/UserManagement.tsx`
+- Adicionar campo `ra` ao formulário de convite
+- Exibir coluna RA na tabela de usuários
+
+### 5. `src/components/MonthlyCalendar.tsx` (dialog de detalhes)
+- Onde exibe solicitante, mostrar também o RA
 
