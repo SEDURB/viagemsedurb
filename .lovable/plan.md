@@ -1,35 +1,19 @@
 
 
-# Trocar "departamento" por "setor"
+# Validação de domínio no convite de usuários
 
-Renomear o campo `department` para `sector` em todo o código e atualizar os textos exibidos na interface de "Departamento" para "Setor".
+Adicionar a mesma checagem `@sedurb.es.gov.br` no `handleInvite` de `src/pages/UserManagement.tsx`, logo no início das validações (antes da checagem de perfil).
 
-## Arquivos afetados
+## Alteração
 
-### 1. `src/data/mockData.ts`
-- Renomear campo `department` → `sector` na interface `VehicleRequest`
-- Atualizar todos os dados mock de `department:` para `sector:`
+**`src/pages/UserManagement.tsx`** — inserir após `setError("")` (linha 39):
 
-### 2. `src/contexts/AuthContext.tsx`
-- Renomear `department` → `sector` na interface `User`
-- Atualizar os valores nos usuários mock
+```typescript
+if (!form.email.endsWith("@sedurb.es.gov.br")) {
+  setError("Apenas e-mails com domínio @sedurb.es.gov.br são permitidos.");
+  return;
+}
+```
 
-### 3. `src/components/AppLayout.tsx`
-- `user.department` → `user.sector`
-
-### 4. `src/pages/RequestVehicle.tsx`
-- `user?.department` → `user?.sector`
-
-### 5. `src/pages/ApprovalPanel.tsx`
-- `req.department` → `req.sector`
-
-### 6. `src/pages/Reports.tsx`
-- Renomear variáveis e referências de `department` → `sector`
-- Atualizar labels de tabela de "Departamento" para "Setor"
-
-### 7. `src/pages/Dashboard.tsx`
-- Qualquer referência a `department` → `sector`
-
-### 8. `.lovable/plan.md`
-- Atualizar referências de "departamento" para "setor" no plano
+Uma única adição de 4 linhas. Nenhum outro arquivo afetado.
 
