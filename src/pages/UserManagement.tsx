@@ -1,0 +1,168 @@
+import { useState } from "react";
+import { mockUsers, type MockUser } from "@/data/mockData";
+import type { UserRole } from "@/contexts/AuthContext";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { toast } from "@/hooks/use-toast";
+import { Users, UserPlus, AlertCircle } from "lucide-react";
+
+const roleLabel: Record<UserRole, string> = {
+  admin: "Administrador",
+  gestor: "Gestor",
+  solicitante: "Solicitante",
+};
+
+const roleVariant: Record<UserRole, "default" | "secondary" | "outline"> = {
+  admin: "default",
+  gestor: "secondary",
+  solicitante: "outline",
+};
+
+export default function UserManagement() {
+  const [users, setUsers] = useState<MockUser[]>(mockUsers);
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({ name: "", email: "", password: "", role: "" as string, sector: "" });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleInvite = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    if (!form.role) {
+      setError("Selecione um perfil.");
+      return;
+    }
+    if (form.password.length < 6) {
+      setError("A senha deve ter pelo menos 6 caracteres.");
+      return;
+    }
+    if (mockUsers.some((u) => u.email === form.email)) {
+      setError("Este e-mail já está cadastrado.");
+      return;
+    }
+
+    const newUser: MockUser = {
+      id: crypto.randomUUID(),
+      name: form.name,
+      email: form.email,
+      password: form.password,
+      role: form.role as UserRole,
+      sector: form.sector,
+    };
+
+    mockUsers.push(newUser);
+    setUsers([...mockUsers]);
+    setForm({ name: "", email: "", password: "", role: "", sector: "" });
+    setOpen(false);
+    toast({ title: "Usuário convidado", description: `${newUser.name} foi adicionado como ${roleLabel[newUser.role]}.` });
+  };
+
+  return (
+    <div className="animate-fade-in space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="font-heading text-2xl font-bold flex items-center gap-2">
+            <Users className="h-6 w-6 text-primary" />
+            Gestão de Usuários
+          </h1>
+          <p className="text-muted-foreground">{users.length} usuário(s) cadastrado(s).</p>
+        </div>
+
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogTrigger asChild>
+            <Button className="gap-2">
+              <UserPlus className="h-4 w-4" />
+              Convidar Usuário
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Convidar Novo Usuário</DialogTitle>
+              <DialogDescription>Crie um acesso com perfil de Gestor ou Administrador.</DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleInvite} className="space-y-4">
+              {error && (
+                <div className="flex items-center gap-2 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {error}
+                </div>
+              )}
+              <div className="space-y-2">
+                <Label>Nome Completo</Label>
+                <Input name="name" value={form.name} onChange={handleChange} placeholder="Nome do usuário" required />
+              </div>
+              <div className="space-y-2">
+                <Label>E-mail</Label>
+                <Input name="email" type="email" value={form.email} onChange={handleChange} placeholder="email@gov.br" required />
+              </div>
+              <div className="space-y-2">
+                <Label>Setor</Label>
+                <Input name="sector" value={form.sector} onChange={handleChange} placeholder="Ex: Gestão de Frota" required />
+              </div>
+              <div className="space-y-2">
+                <Label>Perfil</Label>
+                <Select value={form.role} onValueChange={(v) => setForm((prev) => ({ ...prev, role: v }))}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecionar perfil" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="gestor">Gestor</SelectItem>
+                    <SelectItem value="admin">Administrador</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Senha Temporária</Label>
+                <Input name="password" type="password" value={form.password} onChange={handleChange} placeholder="Mín. 6 caracteres" required />
+              </div>
+              <Button type="submit" className="w-full gap-2">
+                <UserPlus className="h-4 w-4" />
+                Convidar
+              </Button>
+            </form>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Todos os Usuários</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nome</TableHead>
+                <TableHead>E-mail</TableHead>
+                <TableHead>Setor</TableHead>
+                <TableHead>Perfil</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {users.map((u) => (
+                <TableRow key={u.id}>
+                  <TableCell className="font-medium">{u.name}</TableCell>
+                  <TableCell>{u.email}</TableCell>
+                  <TableCell>{u.sector}</TableCell>
+                  <TableCell>
+                    <Badge variant={roleVariant[u.role]}>{roleLabel[u.role]}</Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
