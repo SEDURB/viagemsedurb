@@ -98,14 +98,7 @@ export default function Register() {
 
               <div className="space-y-2">
                 <Label htmlFor="sector">Setor</Label>
-                <Input
-                  id="sector"
-                  name="sector"
-                  value={form.sector}
-                  onChange={handleChange}
-                  placeholder="Ex: Secretaria de Educação"
-                  required
-                />
+                <Input id="sector" name="sector" value={form.sector} onChange={handleChange} required />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
