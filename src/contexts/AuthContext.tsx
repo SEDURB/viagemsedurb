@@ -5,6 +5,7 @@ export type UserRole = "admin" | "gestor" | "solicitante";
 
 export interface User {
   id: string;
+  ra: string;
   name: string;
   email: string;
   role: UserRole;
@@ -14,7 +15,7 @@ export interface User {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => boolean;
-  register: (name: string, email: string, password: string, sector: string) => { success: boolean; error?: string };
+  register: (ra: string, name: string, email: string, password: string, sector: string) => { success: boolean; error?: string };
   logout: () => void;
   isAuthenticated: boolean;
 }
@@ -34,12 +35,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return false;
   };
 
-  const register = (name: string, email: string, password: string, sector: string) => {
+  const register = (ra: string, name: string, email: string, password: string, sector: string) => {
+    if (mockUsers.some((u) => u.ra === ra)) {
+      return { success: false, error: "Este RA já está cadastrado." };
+    }
     if (mockUsers.some((u) => u.email === email)) {
       return { success: false, error: "Este e-mail já está cadastrado." };
     }
     const newUser = {
       id: crypto.randomUUID(),
+      ra,
       name,
       email,
       password,

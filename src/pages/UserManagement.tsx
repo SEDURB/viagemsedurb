@@ -28,7 +28,7 @@ export default function UserManagement() {
   const [users, setUsers] = useState<MockUser[]>(mockUsers);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", password: "", role: "" as string, sector: "" });
+  const [form, setForm] = useState({ ra: "", name: "", email: "", password: "", role: "" as string, sector: "" });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -51,6 +51,10 @@ export default function UserManagement() {
       setError("A senha deve ter pelo menos 6 caracteres.");
       return;
     }
+    if (mockUsers.some((u) => u.ra === form.ra)) {
+      setError("Este RA já está cadastrado.");
+      return;
+    }
     if (mockUsers.some((u) => u.email === form.email)) {
       setError("Este e-mail já está cadastrado.");
       return;
@@ -58,6 +62,7 @@ export default function UserManagement() {
 
     const newUser: MockUser = {
       id: crypto.randomUUID(),
+      ra: form.ra,
       name: form.name,
       email: form.email,
       password: form.password,
@@ -67,7 +72,7 @@ export default function UserManagement() {
 
     mockUsers.push(newUser);
     setUsers([...mockUsers]);
-    setForm({ name: "", email: "", password: "", role: "", sector: "" });
+    setForm({ ra: "", name: "", email: "", password: "", role: "", sector: "" });
     setOpen(false);
     toast({ title: "Usuário convidado", description: `${newUser.name} foi adicionado como ${roleLabel[newUser.role]}.` });
   };
@@ -102,6 +107,10 @@ export default function UserManagement() {
                   {error}
                 </div>
               )}
+              <div className="space-y-2">
+                <Label>RA (Registro Administrativo)</Label>
+                <Input name="ra" value={form.ra} onChange={handleChange} placeholder="Ex: RA-12345" required />
+              </div>
               <div className="space-y-2">
                 <Label>Nome Completo</Label>
                 <Input name="name" value={form.name} onChange={handleChange} placeholder="Nome do usuário" required />
@@ -147,6 +156,7 @@ export default function UserManagement() {
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead>RA</TableHead>
                 <TableHead>Nome</TableHead>
                 <TableHead>E-mail</TableHead>
                 <TableHead>Setor</TableHead>
@@ -156,6 +166,7 @@ export default function UserManagement() {
             <TableBody>
               {users.map((u) => (
                 <TableRow key={u.id}>
+                  <TableCell className="font-mono text-xs">{u.ra}</TableCell>
                   <TableCell className="font-medium">{u.name}</TableCell>
                   <TableCell>{u.email}</TableCell>
                   <TableCell>{u.sector}</TableCell>

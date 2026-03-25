@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { mockRequests, type VehicleRequest } from "@/data/mockData";
+import { mockRequests, mockUsers, type VehicleRequest } from "@/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -249,7 +249,7 @@ export default function MonthlyCalendar() {
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <User className="h-4 w-4 shrink-0" />
-                      <span>{r.requesterName}</span>
+                      <span>{r.requesterName} ({mockUsers.find(u => u.id === r.requesterId)?.ra || "—"})</span>
                     </div>
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Building2 className="h-4 w-4 shrink-0" />
