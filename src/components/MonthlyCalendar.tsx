@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import { mockRequests, type VehicleRequest } from "@/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Clock, Users, User, Building2, FileText, MessageSquare } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Clock, Users, User, Building2, FileText, MessageSquare, Plus } from "lucide-react";
 
 const statusColors: Record<string, string> = {
   pendente: "bg-warning/20 border-warning text-warning-foreground",
@@ -81,11 +83,21 @@ function isToday(d: Date) {
 }
 
 export default function MonthlyCalendar() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [currentMonth, setCurrentMonth] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+
+  const canRequest = user?.role === "solicitante";
+
+  const handleNewRequest = () => {
+    if (selectedDate) {
+      navigate(`/solicitar?date=${selectedDate}`);
+    }
+  };
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -204,9 +216,17 @@ export default function MonthlyCalendar() {
           </DialogHeader>
 
           {selectedRequests.length === 0 ? (
-            <p className="text-sm text-muted-foreground text-center py-6">
-              Nenhum agendamento neste dia.
-            </p>
+            <div className="text-center py-6 space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Nenhum agendamento neste dia.
+              </p>
+              {canRequest && (
+                <Button onClick={handleNewRequest} className="gap-2">
+                  <Plus className="h-4 w-4" />
+                  Novo Agendamento
+                </Button>
+              )}
+            </div>
           ) : (
             <div className="space-y-4">
               {selectedRequests.map((r) => (
@@ -264,6 +284,13 @@ export default function MonthlyCalendar() {
                   )}
                 </div>
               ))}
+
+              {canRequest && (
+                <Button onClick={handleNewRequest} variant="outline" className="w-full gap-2">
+                  <Plus className="h-4 w-4" />
+                  Novo Agendamento
+                </Button>
+              )}
             </div>
           )}
         </DialogContent>
