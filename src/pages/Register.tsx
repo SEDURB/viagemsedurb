@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Shield, AlertCircle, UserPlus } from "lucide-react";
 
 export default function Register() {
-  const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "", sector: "" });
+  const [form, setForm] = useState({ ra: "", name: "", email: "", password: "", confirmPassword: "", sector: "" });
   const [error, setError] = useState("");
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -35,7 +35,7 @@ export default function Register() {
       return;
     }
 
-    const result = register(form.name, form.email, form.password, form.sector);
+    const result = register(form.ra, form.name, form.email, form.password, form.sector);
     if (result.success) {
       navigate("/dashboard");
     } else {
@@ -70,6 +70,18 @@ export default function Register() {
                   {error}
                 </div>
               )}
+
+              <div className="space-y-2">
+                <Label htmlFor="ra">RA (Registro Administrativo)</Label>
+                <Input
+                  id="ra"
+                  name="ra"
+                  value={form.ra}
+                  onChange={handleChange}
+                  placeholder="Ex: RA-12345"
+                  required
+                />
+              </div>
 
               <div className="space-y-2">
                 <Label htmlFor="name">Nome Completo</Label>

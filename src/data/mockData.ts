@@ -2,6 +2,7 @@ import type { UserRole } from "@/contexts/AuthContext";
 
 export interface MockUser {
   id: string;
+  ra: string;
   name: string;
   email: string;
   password: string;
@@ -47,9 +48,9 @@ export interface VehicleRequest {
 }
 
 export const mockUsers: MockUser[] = [
-  { id: "1", name: "Carlos Silva", email: "admin@gov.br", password: "admin123", role: "admin", sector: "Administração" },
-  { id: "2", name: "Maria Oliveira", email: "gestor@gov.br", password: "gestor123", role: "gestor", sector: "Gestão de Frota" },
-  { id: "3", name: "João Santos", email: "solicitante@gov.br", password: "sol123", role: "solicitante", sector: "Secretaria de Educação" },
+  { id: "1", ra: "RA-10001", name: "Carlos Silva", email: "admin@gov.br", password: "admin123", role: "admin", sector: "Administração" },
+  { id: "2", ra: "RA-10002", name: "Maria Oliveira", email: "gestor@gov.br", password: "gestor123", role: "gestor", sector: "Gestão de Frota" },
+  { id: "3", ra: "RA-10003", name: "João Santos", email: "solicitante@gov.br", password: "sol123", role: "solicitante", sector: "Secretaria de Educação" },
 ];
 
 export const mockVehicles: Vehicle[] = [
