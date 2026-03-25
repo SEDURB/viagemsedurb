@@ -33,7 +33,9 @@ export default function Login() {
             <Shield className="h-9 w-9 text-primary-foreground" />
           </div>
           <h1 className="font-heading text-2xl font-bold text-foreground">Sistema de Agendamento de Veículos</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Secretaria de Governo</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Secretaria de Estado de Saneamento, Habitação e Desenvolvimento Urbano
+          </p>
         </div>
 
         <Card className="shadow-xl border-0">
