@@ -73,27 +73,65 @@ export default function Register() {
 
               <div className="space-y-2">
                 <Label htmlFor="name">Nome Completo</Label>
-                <Input id="name" name="name" value={form.name} onChange={handleChange} placeholder="Seu nome completo" required />
+                <Input
+                  id="name"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder="Seu nome completo"
+                  required
+                />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail</Label>
-                <Input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="seu.email@gov.br" required />
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Seu email completo"
+                  required
+                />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="sector">Setor</Label>
-                <Input id="sector" name="sector" value={form.sector} onChange={handleChange} placeholder="Ex: Secretaria de Educação" required />
+                <Input
+                  id="sector"
+                  name="sector"
+                  value={form.sector}
+                  onChange={handleChange}
+                  placeholder="Ex: Secretaria de Educação"
+                  required
+                />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="password">Senha</Label>
-                  <Input id="password" name="password" type="password" value={form.password} onChange={handleChange} placeholder="Mín. 6 caracteres" required />
+                  <Input
+                    id="password"
+                    name="password"
+                    type="password"
+                    value={form.password}
+                    onChange={handleChange}
+                    placeholder="Mín. 6 caracteres"
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="confirmPassword">Confirmar Senha</Label>
-                  <Input id="confirmPassword" name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} placeholder="Repita a senha" required />
+                  <Input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    value={form.confirmPassword}
+                    onChange={handleChange}
+                    placeholder="Repita a senha"
+                    required
+                  />
                 </div>
               </div>
 
