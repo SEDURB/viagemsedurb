@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,9 +32,7 @@ export default function Login() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary shadow-lg">
             <Shield className="h-9 w-9 text-primary-foreground" />
           </div>
-          <h1 className="font-heading text-2xl font-bold text-foreground">
-            Sistema de Agendamento de Veículos
-          </h1>
+          <h1 className="font-heading text-2xl font-bold text-foreground">Sistema de Agendamento de Veículos</h1>
           <p className="mt-1 text-sm text-muted-foreground">Secretaria de Governo</p>
         </div>
 
@@ -54,14 +52,7 @@ export default function Login() {
 
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="seu.email@gov.br"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </div>
 
               <div className="space-y-2">
@@ -69,7 +60,6 @@ export default function Login() {
                 <Input
                   id="password"
                   type="password"
-                  placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -81,20 +71,19 @@ export default function Login() {
               </Button>
             </form>
 
-            <p className="mt-4 text-center text-sm text-muted-foreground">
-              Não tem conta?{" "}
-              <Link to="/cadastro" className="font-medium text-primary hover:underline">
-                Cadastre-se
-              </Link>
-            </p>
-
             {/* Demo credentials */}
             <div className="mt-6 rounded-lg bg-muted p-4">
               <p className="mb-2 text-xs font-semibold text-muted-foreground">Credenciais de demonstração:</p>
               <div className="space-y-1 text-xs text-muted-foreground">
-                <p><strong>Admin:</strong> admin@gov.br / admin123</p>
-                <p><strong>Gestor:</strong> gestor@gov.br / gestor123</p>
-                <p><strong>Solicitante:</strong> solicitante@gov.br / sol123</p>
+                <p>
+                  <strong>Admin:</strong> admin@gov.br / admin123
+                </p>
+                <p>
+                  <strong>Gestor:</strong> gestor@gov.br / gestor123
+                </p>
+                <p>
+                  <strong>Solicitante:</strong> solicitante@gov.br / sol123
+                </p>
               </div>
             </div>
           </CardContent>
