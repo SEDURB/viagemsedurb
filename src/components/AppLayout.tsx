@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   Shield,
+  Users,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ const navItems: NavItem[] = [
   { label: "Minhas Solicitações", path: "/minhas-solicitacoes", icon: <ClipboardCheck className="h-5 w-5" />, roles: ["solicitante"] },
   { label: "Painel de Aprovação", path: "/aprovacao", icon: <ClipboardCheck className="h-5 w-5" />, roles: ["gestor", "admin"] },
   { label: "Gestão de Frota", path: "/frota", icon: <Truck className="h-5 w-5" />, roles: ["admin"] },
+  { label: "Gestão de Usuários", path: "/usuarios", icon: <Users className="h-5 w-5" />, roles: ["admin"] },
   { label: "Relatórios", path: "/relatorios", icon: <BarChart3 className="h-5 w-5" />, roles: ["admin"] },
 ];
 
