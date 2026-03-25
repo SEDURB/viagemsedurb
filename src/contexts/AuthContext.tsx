@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
+import { mockUsers } from "@/data/mockData";
 
 export type UserRole = "admin" | "gestor" | "solicitante";
 
@@ -13,36 +14,10 @@ export interface User {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => boolean;
+  register: (name: string, email: string, password: string, sector: string) => { success: boolean; error?: string };
   logout: () => void;
   isAuthenticated: boolean;
 }
-
-const mockUsers: Record<string, User & { password: string }> = {
-  "admin@gov.br": {
-    id: "1",
-    name: "Carlos Silva",
-    email: "admin@gov.br",
-    password: "admin123",
-    role: "admin",
-    sector: "Administração",
-  },
-  "gestor@gov.br": {
-    id: "2",
-    name: "Maria Oliveira",
-    email: "gestor@gov.br",
-    password: "gestor123",
-    role: "gestor",
-    sector: "Gestão de Frota",
-  },
-  "solicitante@gov.br": {
-    id: "3",
-    name: "João Santos",
-    email: "solicitante@gov.br",
-    password: "sol123",
-    role: "solicitante",
-    sector: "Secretaria de Educação",
-  },
-};
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -50,8 +25,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
   const login = (email: string, password: string): boolean => {
-    const found = mockUsers[email];
-    if (found && found.password === password) {
+    const found = mockUsers.find((u) => u.email === email && u.password === password);
+    if (found) {
       const { password: _, ...userData } = found;
       setUser(userData);
       return true;
@@ -59,10 +34,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return false;
   };
 
+  const register = (name: string, email: string, password: string, sector: string) => {
+    if (mockUsers.some((u) => u.email === email)) {
+      return { success: false, error: "Este e-mail já está cadastrado." };
+    }
+    const newUser = {
+      id: crypto.randomUUID(),
+      name,
+      email,
+      password,
+      role: "solicitante" as UserRole,
+      sector,
+    };
+    mockUsers.push(newUser);
+    const { password: _, ...userData } = newUser;
+    setUser(userData);
+    return { success: true };
+  };
+
   const logout = () => setUser(null);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user }}>
+    <AuthContext.Provider value={{ user, login, register, logout, isAuthenticated: !!user }}>
       {children}
     </AuthContext.Provider>
   );

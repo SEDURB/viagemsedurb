@@ -1,0 +1,112 @@
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Shield, AlertCircle, UserPlus } from "lucide-react";
+
+export default function Register() {
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "", sector: "" });
+  const [error, setError] = useState("");
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    if (form.password.length < 6) {
+      setError("A senha deve ter pelo menos 6 caracteres.");
+      return;
+    }
+    if (form.password !== form.confirmPassword) {
+      setError("As senhas não coincidem.");
+      return;
+    }
+
+    const result = register(form.name, form.email, form.password, form.sector);
+    if (result.success) {
+      navigate("/dashboard");
+    } else {
+      setError(result.error || "Erro ao criar conta.");
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 px-4">
+      <div className="w-full max-w-md animate-fade-in">
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary shadow-lg">
+            <Shield className="h-9 w-9 text-primary-foreground" />
+          </div>
+          <h1 className="font-heading text-2xl font-bold text-foreground">Criar Conta</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Cadastre-se como solicitante de veículos</p>
+        </div>
+
+        <Card className="shadow-xl border-0">
+          <CardHeader className="text-center pb-4">
+            <CardTitle className="text-lg flex items-center justify-center gap-2">
+              <UserPlus className="h-5 w-5" />
+              Novo Cadastro
+            </CardTitle>
+            <CardDescription>Preencha seus dados para acessar o sistema</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <div className="flex items-center gap-2 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {error}
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <Label htmlFor="name">Nome Completo</Label>
+                <Input id="name" name="name" value={form.name} onChange={handleChange} placeholder="Seu nome completo" required />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email">E-mail</Label>
+                <Input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="seu.email@gov.br" required />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="sector">Setor</Label>
+                <Input id="sector" name="sector" value={form.sector} onChange={handleChange} placeholder="Ex: Secretaria de Educação" required />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="password">Senha</Label>
+                  <Input id="password" name="password" type="password" value={form.password} onChange={handleChange} placeholder="Mín. 6 caracteres" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="confirmPassword">Confirmar Senha</Label>
+                  <Input id="confirmPassword" name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} placeholder="Repita a senha" required />
+                </div>
+              </div>
+
+              <Button type="submit" className="w-full gap-2" size="lg">
+                <UserPlus className="h-4 w-4" />
+                Criar Conta
+              </Button>
+            </form>
+
+            <p className="mt-4 text-center text-sm text-muted-foreground">
+              Já tem conta?{" "}
+              <Link to="/" className="font-medium text-primary hover:underline">
+                Entrar
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
