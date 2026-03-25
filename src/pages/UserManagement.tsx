@@ -109,7 +109,7 @@ export default function UserManagement() {
               )}
               <div className="space-y-2">
                 <Label>RA (Registro Administrativo)</Label>
-                <Input name="ra" value={form.ra} onChange={handleChange} <Input name="ra" value={form.ra} onChange={handleChange} placeholder="Ex: 12345" required /> required />
+                <Input name="ra" value={form.ra} onChange={handleChange} placeholder="Ex: 12345" required />
               </div>
               <div className="space-y-2">
                 <Label>Nome Completo</Label>
