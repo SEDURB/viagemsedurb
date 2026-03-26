@@ -29,7 +29,7 @@ export default function Login() {
       <div className="w-full max-w-md animate-fade-in">
         {/* Logo / Header */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-2xl bg-white shadow-lg">
+          <div className="mx-auto mb-4 flex h-27 w-27 items-center justify-center rounded-2xl bg-white shadow-lg">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg"
               alt="Brasão do Espírito Santo"
