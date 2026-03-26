@@ -111,7 +111,40 @@ export default function Register() {
 
               <div className="space-y-2">
                 <Label htmlFor="sector">Setor</Label>
-                <Input id="sector" name="sector" value={form.sector} onChange={handleChange} required />
+                <Select value={form.sector} onValueChange={(v) => setForm((prev) => ({ ...prev, sector: v }))}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecione o setor" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>SUBAD</SelectLabel>
+                      <SelectItem value="GA">GA - Grupo de Administração</SelectItem>
+                      <SelectItem value="GEAD">GEAD - Gerência Administrativa</SelectItem>
+                      <SelectItem value="GESCONV">GESCONV - Gerência de Gestão de Convênios</SelectItem>
+                      <SelectItem value="GFS">GFS - Grupo Financeiro Setorial</SelectItem>
+                      <SelectItem value="GPO">GPO - Grupo de Planejamento e Orçamento</SelectItem>
+                      <SelectItem value="GRH">GRH - Grupo de Recursos Humanos</SelectItem>
+                    </SelectGroup>
+                    <SelectGroup>
+                      <SelectLabel>SUBHAB</SelectLabel>
+                      <SelectItem value="GEACI">GEACI - Gerência de Administração da Carteira Imobiliária</SelectItem>
+                      <SelectItem value="GEDES">GEDES - Gerência Desenvolvimento Social</SelectItem>
+                      <SelectItem value="GEHAB">GEHAB - Gerência de Habitação</SelectItem>
+                      <SelectItem value="GERF">GERF - Gerência de Regularização Fundiária</SelectItem>
+                    </SelectGroup>
+                    <SelectGroup>
+                      <SelectLabel>SUBURB</SelectLabel>
+                      <SelectItem value="GEOINFURB">GEOINFURB - Gerência de Obras de Infraestrutura Urbana</SelectItem>
+                      <SelectItem value="GEPRO">GEPRO - Gerência de Projetos e Programas Urbanos</SelectItem>
+                    </SelectGroup>
+                    <SelectGroup>
+                      <SelectLabel>SUPES</SelectLabel>
+                      <SelectItem value="GAG">GAG - Gerência de Apoio à Governança Regional</SelectItem>
+                      <SelectItem value="GEPES">GEPES - Gerência de Política Estadual de Saneamento</SelectItem>
+                      <SelectItem value="GEPRE">GEPRE - Gerência de Estudo e Pesquisas Regionais</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
