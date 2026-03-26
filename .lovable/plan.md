@@ -1,26 +1,24 @@
 
 
-# Substituir ícone Shield pelo Brasão do Espírito Santo
+# Aumentar tamanho do Brasão do Espírito Santo
 
-## Resumo
-Trocar o ícone `Shield` (lucide) pelo brasão do estado do Espírito Santo nos 3 locais onde aparece: Login, Cadastro e Sidebar.
-
-## Imagem
-URL pública do SVG: `https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg`
+## Verificação
+O brasão aparece corretamente nas 3 telas:
+- **Login** - visível e centralizado
+- **Cadastro** - visível e centralizado  
+- **Sidebar** - visível mas pequeno
 
 ## Alterações
 
 ### 1. `src/pages/Login.tsx`
-- Remover import do `Shield`
-- Substituir o `<div>` com `<Shield>` por uma `<img>` do brasão, com tamanho adequado (`h-12 w-12 object-contain`) dentro do container arredondado (fundo branco para contraste)
+- Container: `h-16 w-16` → `h-20 w-20`
+- Imagem: `h-12 w-12` → `h-16 w-16`
 
 ### 2. `src/pages/Register.tsx`
-- Mesma substituição: remover `Shield`, usar `<img>` do brasão
+- Container: `h-16 w-16` → `h-20 w-20`
+- Imagem: `h-12 w-12` → `h-16 w-16`
 
 ### 3. `src/components/AppLayout.tsx`
-- Remover import do `Shield`
-- No header da sidebar, substituir `<Shield>` por `<img>` do brasão (`h-8 w-8 object-contain`)
-- Ajustar o container para fundo claro para o brasão ficar visível na sidebar escura
-
-Todos os `<img>` terão `alt="Brasão do Espírito Santo"` para acessibilidade.
+- Container: `h-10 w-10` → `h-12 w-12`
+- Imagem: `h-8 w-8` → `h-10 w-10`
 
