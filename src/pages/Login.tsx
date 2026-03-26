@@ -29,8 +29,8 @@ export default function Login() {
       <div className="w-full max-w-md animate-fade-in">
         {/* Logo / Header */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do Espírito Santo" className="h-12 w-12 object-contain" />
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-lg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do Espírito Santo" className="h-16 w-16 object-contain" />
           </div>
           <h1 className="font-heading text-2xl font-bold text-foreground">Sistema de Agendamento de Veículos</h1>
           <p className="mt-1 text-sm text-muted-foreground">
