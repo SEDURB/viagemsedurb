@@ -156,7 +156,6 @@ export default function UserManagement() {
                   </SelectContent>
                 </Select>
               </div>
-              </div>
               <div className="space-y-2">
                 <Label>Perfil</Label>
                 <Select value={form.role} onValueChange={(v) => setForm((prev) => ({ ...prev, role: v }))}>
