@@ -1,23 +1,26 @@
 
 
-# Remover prefixo "RA-" dos valores de RA
+# Substituir ícone Shield pelo Brasão do Espírito Santo
 
 ## Resumo
-Alterar os valores de RA nos dados mock para conter apenas o número, sem o prefixo "RA-". Assim a coluna RA na tabela e nos detalhes exibirá apenas o número (ex: `10001` em vez de `RA-10001`).
+Trocar o ícone `Shield` (lucide) pelo brasão do estado do Espírito Santo nos 3 locais onde aparece: Login, Cadastro e Sidebar.
 
-## Alteração
+## Imagem
+URL pública do SVG: `https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg`
 
-**`src/data/mockData.ts`**
-- Alterar os RAs dos usuários mock:
-  - `"RA-10001"` → `"10001"`
-  - `"RA-10002"` → `"10002"`
-  - `"RA-10003"` → `"10003"`
+## Alterações
 
-**`src/pages/Register.tsx`**
-- Atualizar o placeholder do campo RA de `"Ex: RA-12345"` para `"Ex: 12345"`
+### 1. `src/pages/Login.tsx`
+- Remover import do `Shield`
+- Substituir o `<div>` com `<Shield>` por uma `<img>` do brasão, com tamanho adequado (`h-12 w-12 object-contain`) dentro do container arredondado (fundo branco para contraste)
 
-**`src/pages/UserManagement.tsx`**
-- Atualizar o placeholder do campo RA de `"Ex: RA-12345"` para `"Ex: 12345"`
+### 2. `src/pages/Register.tsx`
+- Mesma substituição: remover `Shield`, usar `<img>` do brasão
 
-Nenhuma outra alteração necessária — a exibição na tabela e no calendário já usa o valor direto do campo `ra`.
+### 3. `src/components/AppLayout.tsx`
+- Remover import do `Shield`
+- No header da sidebar, substituir `<Shield>` por `<img>` do brasão (`h-8 w-8 object-contain`)
+- Ajustar o container para fundo claro para o brasão ficar visível na sidebar escura
+
+Todos os `<img>` terão `alt="Brasão do Espírito Santo"` para acessibilidade.
 
