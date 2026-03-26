@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { Users, UserPlus, AlertCircle } from "lucide-react";
@@ -121,7 +121,40 @@ export default function UserManagement() {
               </div>
               <div className="space-y-2">
                 <Label>Setor</Label>
-                <Input name="sector" value={form.sector} onChange={handleChange} placeholder="Ex: Gestão de Frota" required />
+                <Select value={form.sector} onValueChange={(v) => setForm((prev) => ({ ...prev, sector: v }))}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecione o setor" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>SUBAD</SelectLabel>
+                      <SelectItem value="GA">GA - Grupo de Administração</SelectItem>
+                      <SelectItem value="GEAD">GEAD - Gerência Administrativa</SelectItem>
+                      <SelectItem value="GESCONV">GESCONV - Gerência de Gestão de Convênios</SelectItem>
+                      <SelectItem value="GFS">GFS - Grupo Financeiro Setorial</SelectItem>
+                      <SelectItem value="GPO">GPO - Grupo de Planejamento e Orçamento</SelectItem>
+                      <SelectItem value="GRH">GRH - Grupo de Recursos Humanos</SelectItem>
+                    </SelectGroup>
+                    <SelectGroup>
+                      <SelectLabel>SUBHAB</SelectLabel>
+                      <SelectItem value="GEACI">GEACI - Gerência de Administração da Carteira Imobiliária</SelectItem>
+                      <SelectItem value="GEDES">GEDES - Gerência Desenvolvimento Social</SelectItem>
+                      <SelectItem value="GEHAB">GEHAB - Gerência de Habitação</SelectItem>
+                      <SelectItem value="GERF">GERF - Gerência de Regularização Fundiária</SelectItem>
+                    </SelectGroup>
+                    <SelectGroup>
+                      <SelectLabel>SUBURB</SelectLabel>
+                      <SelectItem value="GEOINFURB">GEOINFURB - Gerência de Obras de Infraestrutura Urbana</SelectItem>
+                      <SelectItem value="GEPRO">GEPRO - Gerência de Projetos e Programas Urbanos</SelectItem>
+                    </SelectGroup>
+                    <SelectGroup>
+                      <SelectLabel>SUPES</SelectLabel>
+                      <SelectItem value="GAG">GAG - Gerência de Apoio à Governança Regional</SelectItem>
+                      <SelectItem value="GEPES">GEPES - Gerência de Política Estadual de Saneamento</SelectItem>
+                      <SelectItem value="GEPRE">GEPRE - Gerência de Estudo e Pesquisas Regionais</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </div>
               <div className="space-y-2">
                 <Label>Perfil</Label>
