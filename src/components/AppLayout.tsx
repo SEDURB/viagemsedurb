@@ -79,8 +79,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       >
         {/* Header */}
         <div className="flex items-center gap-3 border-b border-sidebar-border px-5 py-5">
-          <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-white">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do Espírito Santo" className="h-12 w-12 object-contain" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-white">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do Espírito Santo" className="h-14 w-14 object-contain" />
           </div>
           <div className="flex-1 min-w-0">
             <h1 className="text-sm font-bold leading-tight truncate">Sistema de Veículos</h1>
