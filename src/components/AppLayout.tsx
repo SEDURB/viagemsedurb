@@ -30,7 +30,7 @@ const navItems: NavItem[] = [
     label: "Dashboard",
     path: "/dashboard",
     icon: <LayoutDashboard className="h-5 w-5" />,
-    roles: ["admin", "solicitante"],
+    roles: ["admin"],
   },
   { label: "Solicitar Veículo", path: "/solicitar", icon: <CarFront className="h-5 w-5" />, roles: ["solicitante"] },
   {

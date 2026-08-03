@@ -20,12 +20,15 @@ import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
 
+// Página inicial de cada perfil: admin vê o Dashboard; solicitante vai direto solicitar.
+const homeFor = (role?: string) => (role === "admin" ? "/dashboard" : "/solicitar");
+
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
   const { user, isAuthenticated } = useAuth();
   if (!isAuthenticated) return <Navigate to="/" replace />;
   // Enquanto houver exigência de troca de senha, bloqueia o restante do sistema.
   if (user?.mustChangePassword) return <Navigate to="/trocar-senha" replace />;
-  if (roles && user && !roles.includes(user.role)) return <Navigate to="/dashboard" replace />;
+  if (roles && user && !roles.includes(user.role)) return <Navigate to={homeFor(user.role)} replace />;
   return <AppLayout>{children}</AppLayout>;
 }
 
@@ -34,9 +37,9 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
-      <Route path="/cadastro" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
-      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/" element={isAuthenticated ? <Navigate to={homeFor(user?.role)} replace /> : <Login />} />
+      <Route path="/cadastro" element={isAuthenticated ? <Navigate to={homeFor(user?.role)} replace /> : <Register />} />
+      <Route path="/dashboard" element={<ProtectedRoute roles={["admin"]}><Dashboard /></ProtectedRoute>} />
       <Route path="/solicitar" element={<ProtectedRoute roles={["solicitante"]}><RequestVehicle /></ProtectedRoute>} />
       <Route path="/minhas-solicitacoes" element={<ProtectedRoute roles={["solicitante"]}><MyRequests /></ProtectedRoute>} />
       <Route path="/aprovacao" element={<ProtectedRoute roles={["admin"]}><ApprovalPanel /></ProtectedRoute>} />
@@ -51,7 +54,7 @@ function AppRoutes() {
           ) : user?.mustChangePassword ? (
             <AppLayout><ChangePassword /></AppLayout>
           ) : (
-            <Navigate to="/dashboard" replace />
+            <Navigate to={homeFor(user?.role)} replace />
           )
         }
       />

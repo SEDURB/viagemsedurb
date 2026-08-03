@@ -16,6 +16,20 @@ define('DB_PASS', ''); // senha padrão do WampServer é vazia
 // Domínio de e-mail permitido para cadastro/convite de usuários.
 define('EMAIL_DOMAIN', '@sedurb.es.gov.br');
 
+/**
+ * Envio de e-mail (notificações de solicitações).
+ * Preencha com os dados do servidor SMTP (ex.: PRODEST). Enquanto SMTP_HOST
+ * estiver vazio, o envio fica DESATIVADO e o sistema funciona normalmente,
+ * apenas sem enviar e-mails.
+ */
+define('SMTP_HOST', '');                                  // ex.: 'smtp.es.gov.br' — vazio = envio desativado
+define('SMTP_PORT', 587);                                 // 587 (tls) ou 465 (ssl) ou 25
+define('SMTP_SECURE', 'tls');                             // 'tls', 'ssl' ou '' (sem criptografia)
+define('SMTP_USER', '');                                  // ex.: 'sistema@sedurb.es.gov.br' — vazio = sem autenticação
+define('SMTP_PASS', '');                                  // senha da conta SMTP
+define('SMTP_FROM', 'sistema@sedurb.es.gov.br');          // remetente exibido
+define('SMTP_FROM_NAME', 'Sistema de Veículos SEDURB');   // nome do remetente
+
 // Cabeçalhos: JSON + acesso a partir de qualquer máquina da rede local.
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');

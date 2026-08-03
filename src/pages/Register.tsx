@@ -43,7 +43,7 @@ export default function Register() {
     const result = await register(form.ra, form.name, form.email, form.password, form.sector);
     setLoading(false);
     if (result.success) {
-      navigate("/dashboard");
+      navigate("/");
     } else {
       setError(result.error || "Erro ao criar conta.");
     }

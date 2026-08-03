@@ -39,7 +39,7 @@ export default function ChangePassword() {
       await api.changePassword(user.email, form.current, form.next);
       markPasswordChanged();
       toast({ title: "Senha alterada", description: "Sua nova senha foi salva com sucesso." });
-      navigate("/dashboard");
+      navigate("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível alterar a senha.");
     } finally {
