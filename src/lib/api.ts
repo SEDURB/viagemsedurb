@@ -47,6 +47,9 @@ const put = <T>(path: string, body: unknown) =>
 const del = <T>(path: string) => request<T>(path, { method: "DELETE" });
 
 export const api = {
+  // Wallpapers da tela de login (fotos em assets/img)
+  getWallpapers: () => request<string[]>("wallpapers.php"),
+
   // Autenticação
   login: (email: string, password: string) =>
     post<PublicUser>("auth.php?action=login", { email, password }),

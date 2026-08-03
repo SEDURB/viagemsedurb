@@ -1,0 +1,43 @@
+========================================================================
+ WALLPAPERS DA TELA DE LOGIN — Créditos e origem
+========================================================================
+
+As imagens desta pasta são usadas como plano de fundo (wallpaper) da tela
+de login do sistema. Elas trocam a cada acesso e a cada 1 minuto.
+
+COMO ADICIONAR / REMOVER IMAGENS
+--------------------------------
+Basta copiar arquivos .jpg, .jpeg, .png, .webp ou .avif para esta pasta
+(ou apagar os que não quiser). O sistema detecta automaticamente pelo
+endpoint api/wallpapers.php — não é preciso recompilar nada.
+Sugestão: mantenha as imagens em torno de 1920px de largura e comprimidas
+(200–500 KB) para o login carregar rápido.
+
+ORIGEM DO CONJUNTO INICIAL
+--------------------------
+Fotos de turismo do Espírito Santo obtidas da Galeria de Fotos da
+Secretaria de Estado do Turismo (SETUR-ES):
+    https://setur.es.gov.br/galeria-de-fotos
+
+As imagens foram redimensionadas para no máximo 1920px e recomprimidas
+para uso web. Uso interno, institucional (Governo do Estado do ES).
+
+CRÉDITOS DOS FOTÓGRAFOS (conforme identificação na origem)
+---------------------------------------------------------
+- serra-igreja-reis-magos.jpg ........... Yuri Barichivich
+- linhares-lagoa-juparana.jpg ........... Yuri Barichivich
+- vitoria-terceira-ponte-edp.jpg ........ Sagrilo
+- guarapari-castanheiras.jpg ............ Sagrilo
+- sao-jose-calcado-vale-jaca.jpg ........ Tadeu Bianconi
+- vilavelha-convento-penha.jpg .......... Acervo SETUR-ES
+- domingos-martins-pedra-azul.jpg ....... Yuri Barichivich
+- domingos-martins-pedra-azul-2.jpg ..... Acervo SETUR-ES
+- conceicao-da-barra-itaunas.jpg ........ Acervo SETUR-ES
+- aracruz-praia-coqueiral.jpg ........... Acervo SETUR-ES
+- alegre-pedra-severina.jpg ............. Acervo SETUR-ES
+- guacui-cristo-redentor.jpg ............ Acervo SETUR-ES
+
+Em caso de dúvida sobre direitos de uso de alguma foto específica,
+consultar a SETUR-ES. Para substituir por acervo próprio da SEDURB,
+basta trocar os arquivos desta pasta.
+========================================================================
