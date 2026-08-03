@@ -1,10 +1,20 @@
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { mockRequests, mockVehicles } from "@/data/mockData";
+import { api } from "@/lib/api";
+import type { Vehicle, VehicleRequest } from "@/data/mockData";
 import { BarChart3, Car, Building2 } from "lucide-react";
 
 export default function Reports() {
+  const [mockRequests, setRequests] = useState<VehicleRequest[]>([]);
+  const [mockVehicles, setVehicles] = useState<Vehicle[]>([]);
+
+  useEffect(() => {
+    api.getRequests().then(setRequests).catch(() => {});
+    api.getVehicles().then(setVehicles).catch(() => {});
+  }, []);
+
   const statusLabel: Record<string, string> = {
     pendente: "Pendente",
     aprovada: "Aprovada",

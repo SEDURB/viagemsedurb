@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/use-auth";
-import { mockRequests, mockUsers, type VehicleRequest } from "@/data/mockData";
+import { api } from "@/lib/api";
+import { type VehicleRequest } from "@/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -90,6 +91,11 @@ export default function MonthlyCalendar() {
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [requests, setRequests] = useState<VehicleRequest[]>([]);
+
+  useEffect(() => {
+    api.getRequests().then(setRequests).catch(() => {});
+  }, []);
 
   const canRequest = user?.role === "solicitante";
 
@@ -104,7 +110,7 @@ export default function MonthlyCalendar() {
   const days = getMonthGrid(year, month);
 
   const requestsByDay: Record<string, VehicleRequest[]> = {};
-  mockRequests.forEach((r) => {
+  requests.forEach((r) => {
     if (!requestsByDay[r.departureDate]) requestsByDay[r.departureDate] = [];
     requestsByDay[r.departureDate].push(r);
   });
@@ -249,7 +255,7 @@ export default function MonthlyCalendar() {
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <User className="h-4 w-4 shrink-0" />
-                      <span>{r.requesterName} ({mockUsers.find(u => u.id === r.requesterId)?.ra || "—"})</span>
+                      <span>{r.requesterName} ({r.requesterRa || "—"})</span>
                     </div>
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Building2 className="h-4 w-4 shrink-0" />

@@ -1,0 +1,114 @@
+========================================================================
+ SISTEMA DE AGENDAMENTO DE VEÍCULOS - SEDURB/ES
+ Guia de instalação no WampServer (rede local)
+========================================================================
+
+O QUE É ESTA PASTA
+------------------
+Esta pasta "viagemsedurb" já contém o sistema pronto (site + API em PHP).
+Ela deve ser copiada para dentro da pasta "www" do WampServer. O sistema
+guarda os dados no banco MySQL que já vem com o WampServer, e pode ser
+acessado por qualquer computador ou celular que esteja na MESMA REDE.
+
+
+PASSO 1 - COPIAR A PASTA
+------------------------
+1. Certifique-se de que o WampServer está instalado.
+2. Copie a pasta "viagemsedurb" (esta pasta inteira) para dentro de:
+
+       C:\wamp64\www\        (ou C:\wamp\www\ nas versões antigas)
+
+   Ao final você deve ter:  C:\wamp64\www\viagemsedurb\index.html
+
+
+PASSO 2 - LIGAR O WAMPSERVER
+----------------------------
+1. Abra o WampServer.
+2. Espere o ícone na barra de tarefas ficar VERDE
+   (verde = Apache e MySQL ativos). Se ficar laranja ou vermelho,
+   o MySQL/Apache não subiu - reinicie os serviços pelo menu do Wamp.
+
+
+VERSÃO DO PHP
+-------------
+Este sistema é compatível com PHP 5.6 ou superior, ou seja, funciona na
+MESMA versão de PHP usada pelos outros sistemas (INTRANET e painel
+administrativo). Não é preciso trocar a versão do PHP do WampServer.
+
+
+PASSO 3 - CRIAR O BANCO DE DADOS (só uma vez)
+---------------------------------------------
+1. No navegador do próprio servidor, acesse:
+
+       http://localhost/viagemsedurb/api/install.php
+
+2. Deve aparecer a mensagem verde "Instalação concluída!".
+   Isso cria o banco "viagens_sedurb" com as tabelas e os acessos iniciais.
+
+   >>> Se você definiu uma SENHA para o usuário "root" do MySQL, edite antes
+       o arquivo  api\config.php  e informe a senha em DB_PASS.
+       (No WampServer padrão a senha é vazia, então normalmente não precisa.)
+
+3. Por segurança, depois que funcionar, APAGUE o arquivo:
+       C:\wamp64\www\viagemsedurb\api\install.php
+
+
+PASSO 4 - ACESSAR O SISTEMA
+---------------------------
+- No próprio servidor:   http://localhost/viagemsedurb/
+
+- De outro computador/celular na mesma rede, use o IP do servidor.
+  Para descobrir o IP, abra o Prompt de Comando no servidor e digite:  ipconfig
+  Procure o "Endereço IPv4" (algo como 192.168.0.10). O acesso fica:
+
+       http://192.168.0.10/viagemsedurb/
+
+
+ACESSOS INICIAIS (troque as senhas depois de entrar)
+----------------------------------------------------
+  Administrador:  admin@sedurb.es.gov.br        senha: admin123
+  Solicitante:    solicitante@sedurb.es.gov.br  senha: sol123
+
+  O sistema tem dois perfis: Administrador (gerencia frota, usuários,
+  aprova viagens e vê relatórios) e Solicitante (pede as viagens).
+  Novos servidores podem se cadastrar sozinhos pela tela "Cadastre-se"
+  (somente e-mails @sedurb.es.gov.br são aceitos) e entram como Solicitante.
+
+
+ATUALIZANDO UMA INSTALAÇÃO JÁ EXISTENTE
+---------------------------------------
+Ao substituir esta pasta por uma versão mais nova, abra UMA VEZ:
+       http://localhost/viagemsedurb/api/install.php
+Ele aplica as atualizações do banco automaticamente (sem apagar seus dados) -
+por exemplo, a unificação do antigo perfil "Gestor" em "Administrador".
+Depois, apague novamente o install.php.
+
+
+LIBERAR O ACESSO PELA REDE (se outros PCs não conseguirem abrir)
+----------------------------------------------------------------
+Por padrão o Apache do WampServer só aceita conexões do próprio servidor.
+Para liberar a rede local:
+
+  1. Clique no ícone do Wamp > Apache > httpd-vhosts.conf
+     (ou menu > Apache > Apache modules), e no bloco do site troque:
+         Require local
+     por:
+         Require ip 192.168      (ajuste para a faixa da sua rede)
+     ou, para liberar geral na rede interna:
+         Require all granted
+  2. Reinicie o Apache (menu do Wamp > Restart DNS / Restart All Services).
+  3. Libere a porta 80 no Firewall do Windows para o "Apache HTTP Server",
+     caso o Windows pergunte na primeira execução.
+
+
+BACKUP DOS DADOS
+----------------
+Todos os dados ficam no banco MySQL "viagens_sedurb". Para fazer backup,
+use o phpMyAdmin (ícone do Wamp > phpMyAdmin) e exporte esse banco.
+
+
+SUPORTE / AJUSTES DE CONEXÃO
+----------------------------
+As configurações de banco ficam em:  api\config.php
+  DB_HOST = 127.0.0.1   DB_USER = root   DB_PASS = (vazio)   DB_NAME = viagens_sedurb
+========================================================================

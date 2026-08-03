@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { mockRequests, mockVehicles, mockDrivers } from "@/data/mockData";
+import { api } from "@/lib/api";
+import type { Vehicle, Driver, VehicleRequest } from "@/data/mockData";
 import {
   ClipboardList,
   CheckCircle2,
@@ -15,14 +17,24 @@ import MonthlyCalendar from "@/components/MonthlyCalendar";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const [requests, setRequests] = useState<VehicleRequest[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [drivers, setDrivers] = useState<Driver[]>([]);
+
+  useEffect(() => {
+    api.getRequests().then(setRequests).catch(() => {});
+    api.getVehicles().then(setVehicles).catch(() => {});
+    api.getDrivers().then(setDrivers).catch(() => {});
+  }, []);
+
   if (!user) return null;
 
-  const pending = mockRequests.filter((r) => r.status === "pendente").length;
-  const approved = mockRequests.filter((r) => r.status === "aprovada").length;
-  const rejected = mockRequests.filter((r) => r.status === "rejeitada").length;
-  const completed = mockRequests.filter((r) => r.status === "concluida").length;
-  const availableVehicles = mockVehicles.filter((v) => v.status === "disponivel").length;
-  const availableDrivers = mockDrivers.filter((d) => d.status === "disponivel").length;
+  const pending = requests.filter((r) => r.status === "pendente").length;
+  const approved = requests.filter((r) => r.status === "aprovada").length;
+  const rejected = requests.filter((r) => r.status === "rejeitada").length;
+  const completed = requests.filter((r) => r.status === "concluida").length;
+  const availableVehicles = vehicles.filter((v) => v.status === "disponivel").length;
+  const availableDrivers = drivers.filter((d) => d.status === "disponivel").length;
 
   const statCards = [
     { label: "Pendentes", value: pending, icon: Clock, color: "text-warning" },
@@ -31,7 +43,7 @@ export default function Dashboard() {
     { label: "Concluídas", value: completed, icon: TrendingUp, color: "text-info" },
   ];
 
-  const recentRequests = mockRequests.slice(0, 5);
+  const recentRequests = requests.slice(0, 5);
 
   const statusLabel: Record<string, string> = {
     pendente: "Pendente",
@@ -75,8 +87,8 @@ export default function Dashboard() {
         ))}
       </div>
 
-      {/* Resource summary for admin/gestor */}
-      {(user.role === "admin" || user.role === "gestor") && (
+      {/* Resumo de recursos (somente administrador) */}
+      {user.role === "admin" && (
         <div className="grid gap-4 sm:grid-cols-2">
           <Card>
             <CardContent className="flex items-center gap-4 p-5">
@@ -84,7 +96,7 @@ export default function Dashboard() {
                 <Car className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xl font-bold">{availableVehicles}/{mockVehicles.length}</p>
+                <p className="text-xl font-bold">{availableVehicles}/{vehicles.length}</p>
                 <p className="text-sm text-muted-foreground">Veículos Disponíveis</p>
               </div>
             </CardContent>
@@ -95,7 +107,7 @@ export default function Dashboard() {
                 <Users className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xl font-bold">{availableDrivers}/{mockDrivers.length}</p>
+                <p className="text-xl font-bold">{availableDrivers}/{drivers.length}</p>
                 <p className="text-sm text-muted-foreground">Motoristas Disponíveis</p>
               </div>
             </CardContent>

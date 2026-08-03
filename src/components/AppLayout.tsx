@@ -11,10 +11,12 @@ import {
   Menu,
   X,
   Users,
+  KeyRound,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import brasaoES from "@/assets/brasao-es.svg";
 
 interface NavItem {
   label: string;
@@ -28,7 +30,7 @@ const navItems: NavItem[] = [
     label: "Dashboard",
     path: "/dashboard",
     icon: <LayoutDashboard className="h-5 w-5" />,
-    roles: ["admin", "gestor", "solicitante"],
+    roles: ["admin", "solicitante"],
   },
   { label: "Solicitar Veículo", path: "/solicitar", icon: <CarFront className="h-5 w-5" />, roles: ["solicitante"] },
   {
@@ -41,7 +43,7 @@ const navItems: NavItem[] = [
     label: "Painel de Aprovação",
     path: "/aprovacao",
     icon: <ClipboardCheck className="h-5 w-5" />,
-    roles: ["gestor", "admin"],
+    roles: ["admin"],
   },
   { label: "Gestão de Frota", path: "/frota", icon: <Truck className="h-5 w-5" />, roles: ["admin"] },
   { label: "Gestão de Usuários", path: "/usuarios", icon: <Users className="h-5 w-5" />, roles: ["admin"] },
@@ -59,7 +61,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   const roleLabel = {
     admin: "Administrador",
-    gestor: "Gestor",
     solicitante: "Solicitante",
   };
 
@@ -80,7 +81,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         {/* Header */}
         <div className="flex items-center gap-3 border-b border-sidebar-border px-5 py-5">
           <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-white">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do Espírito Santo" className="h-14 w-14 object-contain" />
+            <img src={brasaoES} alt="Brasão do Espírito Santo" className="h-14 w-14 object-contain" />
           </div>
           <div className="flex-1 min-w-0">
             <h1 className="text-sm font-bold leading-tight truncate">Sistema de Veículos</h1>
@@ -121,6 +122,16 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <p className="text-xs text-sidebar-foreground/70">{roleLabel[user.role]}</p>
             <p className="text-xs text-sidebar-foreground/60">{user.sector}</p>
           </div>
+          {user.mustChangePassword && (
+            <Link
+              to="/trocar-senha"
+              onClick={() => setSidebarOpen(false)}
+              className="mb-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+            >
+              <KeyRound className="h-4 w-4" />
+              Alterar senha
+            </Link>
+          )}
           <Button
             variant="ghost"
             size="sm"

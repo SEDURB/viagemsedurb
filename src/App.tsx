@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { HashRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +15,7 @@ import ApprovalPanel from "@/pages/ApprovalPanel";
 import FleetManagement from "@/pages/FleetManagement";
 import Reports from "@/pages/Reports";
 import UserManagement from "@/pages/UserManagement";
+import ChangePassword from "@/pages/ChangePassword";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,12 +23,14 @@ const queryClient = new QueryClient();
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
   const { user, isAuthenticated } = useAuth();
   if (!isAuthenticated) return <Navigate to="/" replace />;
+  // Enquanto houver exigência de troca de senha, bloqueia o restante do sistema.
+  if (user?.mustChangePassword) return <Navigate to="/trocar-senha" replace />;
   if (roles && user && !roles.includes(user.role)) return <Navigate to="/dashboard" replace />;
   return <AppLayout>{children}</AppLayout>;
 }
 
 function AppRoutes() {
-  const { isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   return (
     <Routes>
@@ -36,10 +39,22 @@ function AppRoutes() {
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/solicitar" element={<ProtectedRoute roles={["solicitante"]}><RequestVehicle /></ProtectedRoute>} />
       <Route path="/minhas-solicitacoes" element={<ProtectedRoute roles={["solicitante"]}><MyRequests /></ProtectedRoute>} />
-      <Route path="/aprovacao" element={<ProtectedRoute roles={["gestor", "admin"]}><ApprovalPanel /></ProtectedRoute>} />
+      <Route path="/aprovacao" element={<ProtectedRoute roles={["admin"]}><ApprovalPanel /></ProtectedRoute>} />
       <Route path="/frota" element={<ProtectedRoute roles={["admin"]}><FleetManagement /></ProtectedRoute>} />
       <Route path="/relatorios" element={<ProtectedRoute roles={["admin"]}><Reports /></ProtectedRoute>} />
       <Route path="/usuarios" element={<ProtectedRoute roles={["admin"]}><UserManagement /></ProtectedRoute>} />
+      <Route
+        path="/trocar-senha"
+        element={
+          !isAuthenticated ? (
+            <Navigate to="/" replace />
+          ) : user?.mustChangePassword ? (
+            <AppLayout><ChangePassword /></AppLayout>
+          ) : (
+            <Navigate to="/dashboard" replace />
+          )
+        }
+      />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
@@ -50,11 +65,11 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <HashRouter>
         <AuthProvider>
           <AppRoutes />
         </AuthProvider>
-      </BrowserRouter>
+      </HashRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );

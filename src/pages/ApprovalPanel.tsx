@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { mockRequests, mockVehicles, mockDrivers } from "@/data/mockData";
+import { api } from "@/lib/api";
+import type { Vehicle, Driver, VehicleRequest } from "@/data/mockData";
 import { toast } from "@/hooks/use-toast";
 import { ClipboardCheck, CheckCircle, XCircle, Calendar, Users, Search } from "lucide-react";
 
@@ -16,8 +17,20 @@ export default function ApprovalPanel() {
   const [selectedDriver, setSelectedDriver] = useState<string>("");
   const [rejectionReason, setRejectionReason] = useState<string>("");
 
-  const availableVehicles = mockVehicles.filter((v) => v.status === "disponivel");
-  const availableDrivers = mockDrivers.filter((d) => d.status === "disponivel");
+  const [requests, setRequests] = useState<VehicleRequest[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [drivers, setDrivers] = useState<Driver[]>([]);
+
+  const loadRequests = () => api.getRequests().then(setRequests).catch(() => {});
+
+  useEffect(() => {
+    loadRequests();
+    api.getVehicles().then(setVehicles).catch(() => {});
+    api.getDrivers().then(setDrivers).catch(() => {});
+  }, []);
+
+  const availableVehicles = vehicles.filter((v) => v.status === "disponivel");
+  const availableDrivers = drivers.filter((d) => d.status === "disponivel");
 
   const statusLabel: Record<string, string> = {
     pendente: "Pendente",
@@ -33,28 +46,42 @@ export default function ApprovalPanel() {
     concluida: "secondary",
   };
 
-  const filtered = mockRequests.filter((req) => {
+  const filtered = requests.filter((req) => {
     const matchesStatus = statusFilter === "todos" || req.status === statusFilter;
     const term = searchTerm.toLowerCase();
     const matchesSearch = !term || req.destination.toLowerCase().includes(term) || req.requesterName.toLowerCase().includes(term) || req.sector.toLowerCase().includes(term);
     return matchesStatus && matchesSearch;
   });
 
-  const handleApprove = (requestId: string) => {
+  const handleApprove = async (requestId: string) => {
     if (!selectedVehicle || !selectedDriver) {
       toast({ title: "Atenção", description: "Selecione um veículo e um motorista.", variant: "destructive" });
       return;
     }
-    toast({ title: "Solicitação Aprovada", description: `Solicitação ${requestId} aprovada com sucesso.` });
+    try {
+      await api.approveRequest(requestId, selectedVehicle, selectedDriver);
+      setSelectedVehicle("");
+      setSelectedDriver("");
+      loadRequests();
+      toast({ title: "Solicitação Aprovada", description: "Veículo e motorista atribuídos com sucesso." });
+    } catch (err) {
+      toast({ title: "Erro", description: err instanceof Error ? err.message : "Tente novamente.", variant: "destructive" });
+    }
   };
 
-  const handleReject = (requestId: string) => {
+  const handleReject = async (requestId: string) => {
     if (!rejectionReason.trim()) {
       toast({ title: "Atenção", description: "Informe o motivo da rejeição.", variant: "destructive" });
       return;
     }
-    toast({ title: "Solicitação Rejeitada", description: `Solicitação ${requestId} rejeitada.` });
-    setRejectionReason("");
+    try {
+      await api.rejectRequest(requestId, rejectionReason);
+      setRejectionReason("");
+      loadRequests();
+      toast({ title: "Solicitação Rejeitada", description: "A solicitação foi rejeitada." });
+    } catch (err) {
+      toast({ title: "Erro", description: err instanceof Error ? err.message : "Tente novamente.", variant: "destructive" });
+    }
   };
 
   return (

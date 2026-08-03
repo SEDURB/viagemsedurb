@@ -5,6 +5,9 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // Caminhos relativos: permite hospedar em uma subpasta do WampServer
+  // (ex.: http://servidor/viagemsedurb/).
+  base: "./",
   server: {
     host: "::",
     port: 8080,

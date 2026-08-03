@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AlertCircle, UserPlus } from "lucide-react";
+import brasaoES from "@/assets/brasao-es.svg";
 
 export default function Register() {
   const [form, setForm] = useState({ ra: "", name: "", email: "", password: "", confirmPassword: "", sector: "" });
@@ -18,7 +19,9 @@ export default function Register() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -36,7 +39,9 @@ export default function Register() {
       return;
     }
 
-    const result = register(form.ra, form.name, form.email, form.password, form.sector);
+    setLoading(true);
+    const result = await register(form.ra, form.name, form.email, form.password, form.sector);
+    setLoading(false);
     if (result.success) {
       navigate("/dashboard");
     } else {
@@ -49,7 +54,7 @@ export default function Register() {
       <div className="w-full max-w-md animate-fade-in">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-2xl bg-white shadow-lg">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do Espírito Santo" className="h-24 w-24 object-contain" />
+            <img src={brasaoES} alt="Brasão do Espírito Santo" className="h-24 w-24 object-contain" />
           </div>
           <h1 className="font-heading text-2xl font-bold text-foreground">Criar Conta</h1>
           <p className="mt-1 text-sm text-muted-foreground">Cadastre-se como solicitante de veículos</p>
@@ -174,9 +179,9 @@ export default function Register() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full gap-2" size="lg">
+              <Button type="submit" className="w-full gap-2" size="lg" disabled={loading}>
                 <UserPlus className="h-4 w-4" />
-                Criar Conta
+                {loading ? "Criando..." : "Criar Conta"}
               </Button>
             </form>
 

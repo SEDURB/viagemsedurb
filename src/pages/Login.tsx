@@ -6,21 +6,26 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
+import brasaoES from "@/assets/brasao-es.svg";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (login(email, password)) {
+    setLoading(true);
+    const result = await login(email, password);
+    setLoading(false);
+    if (result.success) {
       navigate("/dashboard");
     } else {
-      setError("Credenciais inválidas. Verifique seu e-mail e senha.");
+      setError(result.error || "Credenciais inválidas. Verifique seu e-mail e senha.");
     }
   };
 
@@ -31,7 +36,7 @@ export default function Login() {
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-32 w-32 items-center justify-center rounded-2xl bg-white shadow-lg">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg"
+              src={brasaoES}
               alt="Brasão do Espírito Santo"
               className="h-24 w-24 object-contain"
             />
@@ -72,8 +77,8 @@ export default function Login() {
                 />
               </div>
 
-              <Button type="submit" className="w-full" size="lg">
-                Entrar
+              <Button type="submit" className="w-full" size="lg" disabled={loading}>
+                {loading ? "Entrando..." : "Entrar"}
               </Button>
             </form>
 
@@ -83,22 +88,6 @@ export default function Login() {
                 Cadastre-se
               </Link>
             </p>
-
-            {/* Demo credentials */}
-            <div className="mt-6 rounded-lg bg-muted p-4">
-              <p className="mb-2 text-xs font-semibold text-muted-foreground">Credenciais de demonstração:</p>
-              <div className="space-y-1 text-xs text-muted-foreground">
-                <p>
-                  <strong>Admin:</strong> admin@gov.br / admin123
-                </p>
-                <p>
-                  <strong>Gestor:</strong> gestor@gov.br / gestor123
-                </p>
-                <p>
-                  <strong>Solicitante:</strong> solicitante@gov.br / sol123
-                </p>
-              </div>
-            </div>
           </CardContent>
         </Card>
       </div>

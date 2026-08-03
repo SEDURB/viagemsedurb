@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/use-auth";
+import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,7 +12,9 @@ import { CarFront, Send } from "lucide-react";
 
 export default function RequestVehicle() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [submitting, setSubmitting] = useState(false);
   const prefillDate = searchParams.get("date") || "";
   const [form, setForm] = useState({
     destination: "",
@@ -28,22 +31,36 @@ export default function RequestVehicle() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Solicitação enviada!",
-      description: "Sua solicitação foi registrada e aguarda aprovação.",
-    });
-    setForm({
-      destination: "",
-      reason: "",
-      passengers: "1",
-      departureDate: "",
-      departureTime: "",
-      returnDate: "",
-      returnTime: "",
-      notes: "",
-    });
+    if (!user) return;
+    setSubmitting(true);
+    try {
+      await api.createRequest({
+        requesterId: user.id,
+        destination: form.destination,
+        reason: form.reason,
+        passengers: Number(form.passengers),
+        departureDate: form.departureDate,
+        departureTime: form.departureTime,
+        returnDate: form.returnDate,
+        returnTime: form.returnTime,
+        notes: form.notes,
+      });
+      toast({
+        title: "Solicitação enviada!",
+        description: "Sua solicitação foi registrada e aguarda aprovação.",
+      });
+      navigate("/minhas-solicitacoes");
+    } catch (err) {
+      toast({
+        title: "Erro ao enviar",
+        description: err instanceof Error ? err.message : "Tente novamente.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -166,9 +183,9 @@ export default function RequestVehicle() {
               />
             </div>
 
-            <Button type="submit" className="w-full gap-2" size="lg">
+            <Button type="submit" className="w-full gap-2" size="lg" disabled={submitting}>
               <Send className="h-4 w-4" />
-              Enviar Solicitação
+              {submitting ? "Enviando..." : "Enviar Solicitação"}
             </Button>
           </form>
         </CardContent>

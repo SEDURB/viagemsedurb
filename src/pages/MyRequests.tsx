@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { mockRequests, VehicleRequest } from "@/data/mockData";
+import { useAuth } from "@/hooks/use-auth";
+import { api } from "@/lib/api";
+import { VehicleRequest } from "@/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,12 +15,20 @@ import { toast } from "@/hooks/use-toast";
 import { ClipboardCheck, MapPin, Calendar, Users, Search, Pencil, Trash2 } from "lucide-react";
 
 export default function MyRequests() {
-  const [requests, setRequests] = useState<VehicleRequest[]>([...mockRequests]);
+  const { user } = useAuth();
+  const [requests, setRequests] = useState<VehicleRequest[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("todos");
   const [editingRequest, setEditingRequest] = useState<VehicleRequest | null>(null);
   const [cancelingId, setCancelingId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState({ destination: "", reason: "", passengers: "1", departureDate: "", departureTime: "", returnDate: "", returnTime: "" });
+
+  const loadRequests = () => {
+    if (!user) return;
+    api.getRequestsByUser(user.id).then(setRequests).catch(() => {});
+  };
+
+  useEffect(loadRequests, [user]);
 
   const statusLabel: Record<string, string> = {
     pendente: "Pendente",
@@ -54,25 +64,37 @@ export default function MyRequests() {
     setEditingRequest(req);
   };
 
-  const handleSaveEdit = (e: React.FormEvent) => {
+  const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingRequest) return;
-    setRequests((prev) =>
-      prev.map((r) =>
-        r.id === editingRequest.id
-          ? { ...r, destination: editForm.destination, reason: editForm.reason, passengers: Number(editForm.passengers), departureDate: editForm.departureDate, departureTime: editForm.departureTime, returnDate: editForm.returnDate, returnTime: editForm.returnTime }
-          : r
-      )
-    );
-    setEditingRequest(null);
-    toast({ title: "Solicitação atualizada", description: "As alterações foram salvas." });
+    try {
+      await api.editRequest(editingRequest.id, {
+        destination: editForm.destination,
+        reason: editForm.reason,
+        passengers: Number(editForm.passengers),
+        departureDate: editForm.departureDate,
+        departureTime: editForm.departureTime,
+        returnDate: editForm.returnDate,
+        returnTime: editForm.returnTime,
+      });
+      setEditingRequest(null);
+      loadRequests();
+      toast({ title: "Solicitação atualizada", description: "As alterações foram salvas." });
+    } catch (err) {
+      toast({ title: "Erro", description: err instanceof Error ? err.message : "Tente novamente.", variant: "destructive" });
+    }
   };
 
-  const handleCancel = () => {
+  const handleCancel = async () => {
     if (!cancelingId) return;
-    setRequests((prev) => prev.filter((r) => r.id !== cancelingId));
-    setCancelingId(null);
-    toast({ title: "Solicitação cancelada", description: "A solicitação foi removida." });
+    try {
+      await api.deleteRequest(cancelingId);
+      setCancelingId(null);
+      loadRequests();
+      toast({ title: "Solicitação cancelada", description: "A solicitação foi removida." });
+    } catch (err) {
+      toast({ title: "Erro", description: err instanceof Error ? err.message : "Tente novamente.", variant: "destructive" });
+    }
   };
 
   return (
